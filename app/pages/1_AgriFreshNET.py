@@ -569,7 +569,7 @@ hr {
 
 # ---------------- HERO SECTION ----------------
 
-st.markdown("""
+st.html("""
 <div class="hero-card">
     <div class="hero-layout">
 
@@ -623,7 +623,7 @@ st.markdown("""
 
     </div>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 
 # ---------------- MODEL OVERVIEW ----------------
