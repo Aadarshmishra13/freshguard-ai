@@ -27,8 +27,6 @@ st.markdown("""
     --white: #edf9ff;
 }
 
-/* TYPOGRAPHY SYSTEM */
-
 html, body, [class*="css"] {
     font-family: 'DM Sans', sans-serif !important;
 }
@@ -41,17 +39,13 @@ h1, h2, h3, h4,
     letter-spacing: -0.6px;
 }
 
-h1 {
-    font-weight: 700 !important;
-}
-
-h2, h3, h4 {
-    font-weight: 600 !important;
-}
+h1 { font-weight: 700 !important; }
+h2, h3, h4 { font-weight: 600 !important; }
 
 p, label, button, input, textarea {
     font-family: 'DM Sans', sans-serif !important;
 }
+
 .stApp {
     background:
         radial-gradient(ellipse at 5% 5%, rgba(0,245,200,.09), transparent 30%),
@@ -79,14 +73,14 @@ h1, h2, h3 {
     color: var(--white) !important;
 }
 
-p {
-    color: #a8bac8;
-}
+p { color: #a8bac8; }
 
 .block-container {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-    max-width: 1450px;
+    padding-top: 1.5rem !important;
+    padding-bottom: 2rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    max-width: 1180px !important;
 }
 
 /* SIDEBAR */
@@ -99,9 +93,7 @@ p {
     color: #edfffc;
 }
 
-.brand span {
-    color: var(--teal);
-}
+.brand span { color: var(--teal); }
 
 .brand-sub {
     font-size: 9px;
@@ -120,21 +112,25 @@ p {
     line-height: 1.7;
 }
 
-/* HERO */
+/* HERO — COMMAND CENTRE */
 
 .hero {
     position: relative;
     overflow: hidden;
-    min-height: 355px;
-    padding: 48px 44px;
-    border-radius: 25px;
+    padding: 30px 34px 24px;
+    border-radius: 23px;
 
     background:
+        radial-gradient(
+            circle at 83% 35%,
+            rgba(0, 245, 200, 0.10),
+            transparent 30%
+        ),
         linear-gradient(
             115deg,
-            rgba(19, 48, 62, 0.88),
-            rgba(12, 31, 48, 0.84) 65%,
-            rgba(14, 43, 57, 0.86)
+            rgba(19, 48, 62, 0.84),
+            rgba(12, 31, 48, 0.80) 65%,
+            rgba(14, 43, 57, 0.84)
         );
 
     backdrop-filter: blur(20px);
@@ -143,62 +139,75 @@ p {
     border: 1px solid rgba(56, 223, 255, 0.25);
 
     box-shadow:
-        0 20px 70px rgba(0, 0, 0, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
-        0 0 35px rgba(0, 245, 200, 0.04);
+        0 20px 60px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255,255,255,0.08);
 }
 
-.hero:before {
-    content: "";
-    position: absolute;
-    width: 390px;
-    height: 390px;
-    right: -110px;
-    top: -125px;
+.hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.hero-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #edffff;
+    letter-spacing: -0.5px;
+}
+
+.hero-brand span { color: var(--teal); }
+
+.system-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 30px;
+    background: rgba(0,217,149,.08);
+    border: 1px solid rgba(0,217,149,.25);
+    color: #65efbd;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    border: 1px solid rgba(0,245,200,.18);
-    box-shadow:
-        0 0 0 35px rgba(0,245,200,.025),
-        0 0 0 75px rgba(56,223,255,.025),
-        0 0 100px rgba(0,245,200,.10);
-    animation: orbit 12s linear infinite;
+    background: #00d995;
+    box-shadow: 0 0 9px #00d995;
 }
 
-@keyframes orbit {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+.hero-main {
+    display: grid;
+    grid-template-columns: 1.35fr .65fr;
+    align-items: center;
+    gap: 15px;
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
-    max-width: 720px;
 }
 
 .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
     color: var(--teal);
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 800;
-    letter-spacing: 3px;
-}
-
-.eyebrow:before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    background: var(--teal);
-    border-radius: 50%;
-    box-shadow: 0 0 12px var(--teal);
+    letter-spacing: 2.3px;
 }
 
 .hero h1 {
-    font-size: clamp(38px, 5vw, 64px);
-    line-height: 1.08;
-    letter-spacing: -2.5px;
-    margin: 23px 0 15px 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.04;
+    letter-spacing: -2px;
+    margin: 15px 0 13px;
+    color: #f2fbff;
 }
 
 .hero h1 span {
@@ -208,26 +217,115 @@ p {
 }
 
 .hero-description {
-    font-size: 15px;
-    line-height: 1.85;
-    color: #a9c1cb;
-    max-width: 590px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #aec3ce;
+    max-width: 470px;
 }
 
-.hero-bottom {
+.hero-visual {
+    position: relative;
+    min-height: 175px;
     display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 26px;
+    align-items: center;
+    justify-content: center;
 }
 
-.hero-chip {
-    padding: 8px 13px;
-    border-radius: 30px;
-    background: rgba(0,245,200,.07);
-    border: 1px solid rgba(0,245,200,.2);
-    color: #9ff9e9;
-    font-size: 11px;
+.holo-orbit {
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    border: 1px solid rgba(56,223,255,.32);
+    border-radius: 50%;
+    box-shadow: 0 0 28px rgba(0,245,200,.08);
+    animation: orbit 18s linear infinite;
+}
+
+.holo-orbit:before {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    border: 1px dashed rgba(0,245,200,.35);
+    border-radius: 50%;
+}
+
+.holo-fruits {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    max-width: 150px;
+    font-size: 34px;
+    filter: drop-shadow(0 0 9px rgba(0,245,200,.25));
+    animation: fruitFloat 6s ease-in-out infinite;
+}
+
+.holo-label {
+    position: absolute;
+    bottom: 0;
+    color: #64cfc9;
+    font-size: 8px;
+    letter-spacing: 1.7px;
+}
+
+.hero-engines {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 23px;
+}
+
+.hero-engine {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    border-radius: 13px;
+    background: rgba(18, 55, 67, 0.48);
+    border: 1px solid rgba(75, 215, 225, 0.20);
+    transition: .25s ease;
+}
+
+.hero-engine:hover {
+    background: rgba(24, 72, 81, 0.62);
+    border-color: rgba(0,245,200,.45);
+    transform: translateY(-2px);
+}
+
+.hero-engine-icon { font-size: 22px; }
+
+.hero-engine-tag {
+    color: #48e5d0;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.hero-engine-name {
+    color: #effaff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 3px;
+}
+
+.hero-engine-desc {
+    color: #9eb8c4;
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+@keyframes orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fruitFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
 }
 
 /* SECTION LABELS */
@@ -284,7 +382,6 @@ p {
 
 .engine-card:hover {
     transform: translateY(-5px);
-
     border-color: rgba(0, 245, 200, 0.55);
 
     box-shadow:
@@ -292,13 +389,8 @@ p {
         inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
-.engine-card.vision {
-    border-top: 2px solid #00f5c8;
-}
-
-.engine-card.storage {
-    border-top: 2px solid #38dfff;
-}
+.engine-card.vision { border-top: 2px solid #00f5c8; }
+.engine-card.storage { border-top: 2px solid #38dfff; }
 
 .engine-icon {
     font-size: 31px;
@@ -312,9 +404,7 @@ p {
     letter-spacing: 2px;
 }
 
-.storage .engine-tag {
-    color: #38dfff;
-}
+.storage .engine-tag { color: #38dfff; }
 
 .engine-title {
     font-family: 'Space Grotesk', sans-serif;
@@ -405,6 +495,7 @@ p {
     margin-top: 3px;
 }
 
+/* PERFORMANCE */
 
 .performance-panel {
     background: linear-gradient(
@@ -424,6 +515,7 @@ p {
         0 8px 28px rgba(0, 0, 0, 0.16),
         inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
+
 .performance-title {
     color: #f0fbff;
     font-family: 'Space Grotesk', sans-serif;
@@ -436,7 +528,6 @@ p {
     font-size: 11px;
     margin-top: 5px;
 }
-
 
 /* NAVIGATION BUTTONS */
 
@@ -477,39 +568,6 @@ div[data-testid="stProgress"] div[role="progressbar"] > div {
     background: linear-gradient(90deg, #00b99a, #38dfff) !important;
 }
 
-
-/* DIVIDER AND FOOTER */
-
-hr {
-    border-color: rgba(255,255,255,.08) !important;
-}
-
-.footer {
-    text-align: center;
-    padding: 28px 0 5px;
-    color: #627c8a;
-    font-size: 10px;
-    letter-spacing: 1.3px;
-}
-
-@media (max-width: 700px) {
-    .hero { padding: 30px 23px; }
-    .hero h1 { font-size: 39px; }
-}
-/* COMPACT DASHBOARD LAYOUT */
-
-.block-container {
-    max-width: 1180px !important;
-    padding-top: 1.5rem !important;
-    padding-bottom: 2rem !important;
-    padding-left: 2rem !important;
-    padding-right: 2rem !important;
-}
-
-h1 { font-size: 2.2rem !important; }
-h2 { font-size: 1.55rem !important; }
-h3 { font-size: 1.15rem !important; }
-
 div[data-testid="stMetric"] {
     padding: 10px !important;
 }
@@ -521,6 +579,11 @@ div[data-testid="stMetricValue"] {
 div[data-testid="stVerticalBlock"] {
     gap: 0.8rem;
 }
+
+h1 { font-size: 2.2rem !important; }
+h2 { font-size: 1.55rem !important; }
+h3 { font-size: 1.15rem !important; }
+
 /* FLOATING FRUIT BACKGROUND */
 
 .fruit-float-layer {
@@ -540,147 +603,66 @@ div[data-testid="stVerticalBlock"] {
     user-select: none;
 }
 
-.fruit-float:nth-child(1) {
-    top: 16%;
-    left: 8%;
-    animation-delay: 0s;
-}
-
-.fruit-float:nth-child(2) {
-    top: 30%;
-    right: 9%;
-    animation-delay: -4s;
-    font-size: 48px;
-}
-
-.fruit-float:nth-child(3) {
-    top: 65%;
-    left: 13%;
-    animation-delay: -8s;
-    font-size: 38px;
-}
-
-.fruit-float:nth-child(4) {
-    top: 78%;
-    right: 14%;
-    animation-delay: -12s;
-}
-
-.fruit-float:nth-child(5) {
-    top: 48%;
-    right: 25%;
-    animation-delay: -6s;
-    font-size: 36px;
-}
-
-.fruit-float:nth-child(6) {
-    top: 12%;
-    right: 38%;
-    animation-delay: -10s;
-    font-size: 40px;
-}
-
-.fruit-float:nth-child(7) {
-    top: 42%;
-    left: 25%;
-    font-size: 39px;
-    animation-delay: -3s;
-}
-
-.fruit-float:nth-child(8) {
-    top: 85%;
-    left: 43%;
-    font-size: 35px;
-    animation-delay: -9s;
-}
-
-.fruit-float:nth-child(9) {
-    top: 22%;
-    left: 65%;
-    font-size: 42px;
-    animation-delay: -13s;
-}
-
-.fruit-float:nth-child(10) {
-    top: 58%;
-    left: 82%;
-    font-size: 37px;
-    animation-delay: -7s;
-}
-
-.fruit-float:nth-child(11) {
-    top: 8%;
-    left: 28%;
-    font-size: 36px;
-    animation-delay: -5s;
-}
-
-.fruit-float:nth-child(12) {
-    top: 72%;
-    left: 72%;
-    font-size: 44px;
-    animation-delay: -11s;
-}
-
-.fruit-float:nth-child(13) {
-    top: 38%;
-    left: 48%;
-    font-size: 32px;
-    animation-delay: -2s;
-}
-
-.fruit-float:nth-child(14) {
-    top: 92%;
-    left: 25%;
-    font-size: 38px;
-    animation-delay: -14s;
-}
-
-.fruit-float:nth-child(15) {
-    top: 55%;
-    left: 4%;
-    font-size: 38px;
-    animation-delay: -6s;
-}
-
-.fruit-float:nth-child(16) {
-    top: 10%;
-    left: 52%;
-    font-size: 34px;
-    animation-delay: -12s;
-}
-
-.fruit-float:nth-child(17) {
-    top: 88%;
-    right: 5%;
-    font-size: 40px;
-    animation-delay: -3s;
-}
-
-.fruit-float:nth-child(18) {
-    top: 62%;
-    left: 56%;
-    font-size: 36px;
-    animation-delay: -15s;
-}
+.fruit-float:nth-child(1) { top:16%; left:8%; animation-delay:0s; }
+.fruit-float:nth-child(2) { top:30%; right:9%; animation-delay:-4s; font-size:48px; }
+.fruit-float:nth-child(3) { top:65%; left:13%; animation-delay:-8s; font-size:38px; }
+.fruit-float:nth-child(4) { top:78%; right:14%; animation-delay:-12s; }
+.fruit-float:nth-child(5) { top:48%; right:25%; animation-delay:-6s; font-size:36px; }
+.fruit-float:nth-child(6) { top:12%; right:38%; animation-delay:-10s; font-size:40px; }
+.fruit-float:nth-child(7) { top:42%; left:25%; font-size:39px; animation-delay:-3s; }
+.fruit-float:nth-child(8) { top:85%; left:43%; font-size:35px; animation-delay:-9s; }
+.fruit-float:nth-child(9) { top:22%; left:65%; font-size:42px; animation-delay:-13s; }
+.fruit-float:nth-child(10) { top:58%; left:82%; font-size:37px; animation-delay:-7s; }
+.fruit-float:nth-child(11) { top:8%; left:28%; font-size:36px; animation-delay:-5s; }
+.fruit-float:nth-child(12) { top:72%; left:72%; font-size:44px; animation-delay:-11s; }
+.fruit-float:nth-child(13) { top:38%; left:48%; font-size:32px; animation-delay:-2s; }
+.fruit-float:nth-child(14) { top:92%; left:25%; font-size:38px; animation-delay:-14s; }
+.fruit-float:nth-child(15) { top:55%; left:4%; font-size:38px; animation-delay:-6s; }
+.fruit-float:nth-child(16) { top:10%; left:52%; font-size:34px; animation-delay:-12s; }
+.fruit-float:nth-child(17) { top:88%; right:5%; font-size:40px; animation-delay:-3s; }
+.fruit-float:nth-child(18) { top:62%; left:56%; font-size:36px; animation-delay:-15s; }
 
 @keyframes fruitFloat {
-    0%, 100% {
-        transform: translateY(0px) rotate(-5deg);
-    }
-    50% {
-        transform: translateY(-18px) rotate(5deg);
-    }
+    0%, 100% { transform: translateY(0px) rotate(-5deg); }
+    50% { transform: translateY(-18px) rotate(5deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .fruit-float {
+    .fruit-float, .holo-fruits, .holo-orbit {
         animation: none;
     }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .hero { padding: 23px 19px; }
+    .hero-main { grid-template-columns: 1fr; }
+    .hero-visual { min-height: 130px; }
+    .hero-engines { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 37px; }
+}
+
+/* DIVIDER AND FOOTER */
+
+hr {
+    border-color: rgba(255,255,255,.08) !important;
+}
+
+.footer {
+    text-align: center;
+    padding: 28px 0 5px;
+    color: #627c8a;
+    font-size: 10px;
+    letter-spacing: 1.3px;
 }
 </style>
 """, unsafe_allow_html=True)
 
+
+# =====================================================
+# FLOATING FRUIT BACKGROUND
+# =====================================================
 
 st.html("""
 <div class="fruit-float-layer" aria-hidden="true">
@@ -741,46 +723,106 @@ with st.sidebar:
 
 
 # =====================================================
-# HERO
+# HERO — COMMAND CENTRE + DUAL ENGINE
 # =====================================================
 
 st.html("""
 <div class="hero">
-    <div class="hero-content">
-        <div class="eyebrow">NEXT-GENERATION FOOD INTELLIGENCE</div>
 
-        <h1>
-            Understand freshness.<br>
-            <span>Predict spoilage.</span>
-        </h1>
-
-        <div class="hero-description">
-            A smarter approach to food quality assessment.
-            Explore visual freshness classification and
-            environmental spoilage prediction through two
-            independent machine learning engines.
+    <div class="hero-top">
+        <div class="hero-brand">
+            FRESH<span>GUARD</span> AI
         </div>
 
-        <div class="hero-bottom">
-            <div class="hero-chip">◈ COMPUTER VISION</div>
-            <div class="hero-chip">◈ MACHINE LEARNING</div>
-            <div class="hero-chip">◈ FOOD QUALITY ANALYTICS</div>
+        <div class="system-status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
         </div>
     </div>
+
+    <div class="hero-main">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                NEXT-GENERATION FOOD INTELLIGENCE
+            </div>
+
+            <h1>
+                FOOD QUALITY.<br>
+                <span>REIMAGINED.</span>
+            </h1>
+
+            <div class="hero-description">
+                See beyond appearance. Decode storage conditions.
+                Predict food spoilage through two independent
+                machine learning engines.
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="holo-orbit"></div>
+
+            <div class="holo-fruits">
+                <span>🍎</span>
+                <span>🍇</span>
+                <span>🍓</span>
+                <span>🍊</span>
+            </div>
+
+            <div class="holo-label">
+                HOLOGRAPHIC FOOD SCAN
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-engines">
+
+        <div class="hero-engine">
+            <div class="hero-engine-icon">◈ 📷</div>
+            <div>
+                <div class="hero-engine-tag">01 / VISION ENGINE</div>
+                <div class="hero-engine-name">AgriFreshNET</div>
+                <div class="hero-engine-desc">
+                    24-class visual freshness classification
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-engine">
+            <div class="hero-engine-icon">◈ 🌡️</div>
+            <div>
+                <div class="hero-engine-tag">02 / STORAGE ENGINE</div>
+                <div class="hero-engine-name">IntelliStore</div>
+                <div class="hero-engine-desc">
+                    Environmental spoilage prediction
+                </div>
+            </div>
+        </div>
+
+    </div>
+
 </div>
 """)
-
 
 
 # =====================================================
 # PLATFORM OVERVIEW
 # =====================================================
 
-st.markdown('<div class="section-eyebrow">PLATFORM AT A GLANCE</div>',
-            unsafe_allow_html=True)
+st.markdown(
+    '<div class="section-eyebrow">PLATFORM AT A GLANCE</div>',
+    unsafe_allow_html=True
+)
 
-st.markdown('<div class="section-heading">Intelligence overview</div>',
-            unsafe_allow_html=True)
+st.markdown(
+    '<div class="section-heading">Intelligence overview</div>',
+    unsafe_allow_html=True
+)
 
 st.markdown(
     '<div class="section-description">Two independent models powering the FreshGuard AI ecosystem.</div>',
@@ -815,11 +857,15 @@ st.divider()
 # INTELLIGENCE ENGINES
 # =====================================================
 
-st.markdown('<div class="section-eyebrow">CORE TECHNOLOGY</div>',
-            unsafe_allow_html=True)
+st.markdown(
+    '<div class="section-eyebrow">CORE TECHNOLOGY</div>',
+    unsafe_allow_html=True
+)
 
-st.markdown('<div class="section-heading">Meet your intelligence engines.</div>',
-            unsafe_allow_html=True)
+st.markdown(
+    '<div class="section-heading">Meet your intelligence engines.</div>',
+    unsafe_allow_html=True
+)
 
 st.markdown(
     '<div class="section-description">Choose an engine to start analysing food quality.</div>',
@@ -884,11 +930,15 @@ st.divider()
 # PERFORMANCE
 # =====================================================
 
-st.markdown('<div class="section-eyebrow">MODEL EVALUATION</div>',
-            unsafe_allow_html=True)
+st.markdown(
+    '<div class="section-eyebrow">MODEL EVALUATION</div>',
+    unsafe_allow_html=True
+)
 
-st.markdown('<div class="section-heading">Performance snapshot.</div>',
-            unsafe_allow_html=True)
+st.markdown(
+    '<div class="section-heading">Performance snapshot.</div>',
+    unsafe_allow_html=True
+)
 
 st.markdown("""
 <div class="section-description">
@@ -924,6 +974,7 @@ with p2:
     st.caption("F1-score: 83.72%")
 
 st.write("")
+
 st.page_link(
     "pages/3_Analytics.py",
     label="Explore detailed model analytics",
@@ -940,8 +991,10 @@ st.divider()
 left, right = st.columns([1.5, 1], gap="large")
 
 with left:
-    st.markdown('<div class="section-eyebrow">BULK INTELLIGENCE</div>',
-                unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-eyebrow">BULK INTELLIGENCE</div>',
+        unsafe_allow_html=True
+    )
 
     st.markdown("""
     <div class="section-heading">Analyse beyond a single sample.</div>
@@ -983,4 +1036,5 @@ st.markdown("""
     DATA-DRIVEN INSIGHTS
 </div>
 """, unsafe_allow_html=True)
+
 
