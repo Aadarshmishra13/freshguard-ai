@@ -1,5 +1,21 @@
 
 import streamlit as st
+from io import BytesIO
+from datetime import date
+
+from reportlab.lib import colors
+from reportlab.lib.enums import TA_CENTER
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.units import mm
+from reportlab.platypus import (
+    SimpleDocTemplate,
+    Paragraph,
+    Spacer,
+    Table,
+    TableStyle,
+    HRFlowable
+)
 
 st.set_page_config(
     page_title="FreshGuard AI | Intelligence Platform",
@@ -7,6 +23,562 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+
+# =====================================================
+# PDF RESEARCH REPORT GENERATOR
+# =====================================================
+
+def build_research_report():
+
+    buffer = BytesIO()
+
+    doc = SimpleDocTemplate(
+        buffer,
+        pagesize=A4,
+        rightMargin=18 * mm,
+        leftMargin=18 * mm,
+        topMargin=22 * mm,
+        bottomMargin=20 * mm
+    )
+
+    navy = colors.HexColor("#071522")
+    teal = colors.HexColor("#009E91")
+    cyan = colors.HexColor("#168DB5")
+    light = colors.HexColor("#EAF4F7")
+    grey = colors.HexColor("#526575")
+    white = colors.white
+
+    styles = getSampleStyleSheet()
+
+    styles.add(ParagraphStyle(
+        name="ReportTitle",
+        parent=styles["Title"],
+        fontName="Helvetica-Bold",
+        fontSize=25,
+        leading=31,
+        textColor=navy,
+        alignment=TA_CENTER,
+        spaceAfter=8
+    ))
+
+    styles.add(ParagraphStyle(
+        name="ReportSubtitle",
+        parent=styles["Normal"],
+        fontSize=10,
+        leading=15,
+        textColor=grey,
+        alignment=TA_CENTER,
+        spaceAfter=16
+    ))
+
+    styles.add(ParagraphStyle(
+        name="SectionHeading",
+        parent=styles["Heading2"],
+        fontName="Helvetica-Bold",
+        fontSize=15,
+        leading=19,
+        textColor=teal,
+        spaceBefore=13,
+        spaceAfter=8
+    ))
+
+    styles.add(ParagraphStyle(
+        name="SubHeading",
+        parent=styles["Heading3"],
+        fontName="Helvetica-Bold",
+        fontSize=11,
+        leading=15,
+        textColor=navy,
+        spaceBefore=8,
+        spaceAfter=5
+    ))
+
+    styles.add(ParagraphStyle(
+        name="ReportBody",
+        parent=styles["BodyText"],
+        fontSize=9,
+        leading=14,
+        textColor=grey,
+        spaceAfter=7
+    ))
+
+    styles.add(ParagraphStyle(
+        name="SmallNote",
+        parent=styles["BodyText"],
+        fontSize=8,
+        leading=12,
+        textColor=grey,
+        spaceAfter=5
+    ))
+
+    styles.add(ParagraphStyle(
+        name="TableHeader",
+        parent=styles["Normal"],
+        fontName="Helvetica-Bold",
+        fontSize=8,
+        leading=10,
+        textColor=white
+    ))
+
+    styles.add(ParagraphStyle(
+        name="TableCell",
+        parent=styles["Normal"],
+        fontSize=8,
+        leading=11,
+        textColor=navy
+    ))
+
+    story = []
+
+    def para(text, style="ReportBody"):
+        return Paragraph(text, styles[style])
+
+    def make_table(rows, widths=None):
+
+        converted = []
+
+        for row_index, row in enumerate(rows):
+            converted_row = []
+
+            for cell in row:
+                if row_index == 0:
+                    converted_row.append(
+                        Paragraph(str(cell), styles["TableHeader"])
+                    )
+                else:
+                    converted_row.append(
+                        Paragraph(str(cell), styles["TableCell"])
+                    )
+
+            converted.append(converted_row)
+
+        table = Table(
+            converted,
+            colWidths=widths,
+            repeatRows=1,
+            hAlign="LEFT"
+        )
+
+        table.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, 0), navy),
+            ("TEXTCOLOR", (0, 0), (-1, 0), white),
+            ("BACKGROUND", (0, 1), (-1, -1), light),
+            ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#D4E2E8")),
+            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 7),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 7),
+            ("TOPPADDING", (0, 0), (-1, -1), 7),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+        ]))
+
+        return table
+
+    def page_decoration(canvas, document):
+
+        canvas.saveState()
+
+        page_width, page_height = A4
+
+        canvas.setStrokeColor(teal)
+        canvas.setLineWidth(1.2)
+        canvas.line(
+            18 * mm,
+            page_height - 14 * mm,
+            page_width - 18 * mm,
+            page_height - 14 * mm
+        )
+
+        canvas.setFont("Helvetica-Bold", 8)
+        canvas.setFillColor(navy)
+        canvas.drawString(
+            18 * mm,
+            page_height - 11 * mm,
+            "FRESHGUARD AI"
+        )
+
+        canvas.setFont("Helvetica", 8)
+        canvas.setFillColor(grey)
+        canvas.drawRightString(
+            page_width - 18 * mm,
+            11 * mm,
+            f"Page {document.page}"
+        )
+
+        canvas.setStrokeColor(colors.HexColor("#D4E2E8"))
+        canvas.line(
+            18 * mm,
+            15 * mm,
+            page_width - 18 * mm,
+            15 * mm
+        )
+
+        canvas.restoreState()
+
+    # -------------------------------------------------
+    # COVER / EXECUTIVE SUMMARY
+    # -------------------------------------------------
+
+    story.append(Spacer(1, 18 * mm))
+
+    story.append(para(
+        "FRESHGUARD AI",
+        "ReportTitle"
+    ))
+
+    story.append(para(
+        "Multimodal Food Freshness Assessment and "
+        "Spoilage Prediction",
+        "ReportSubtitle"
+    ))
+
+    story.append(HRFlowable(
+        width="100%",
+        thickness=1.5,
+        color=teal,
+        spaceBefore=5,
+        spaceAfter=16
+    ))
+
+    story.append(para("EXECUTIVE SUMMARY", "SectionHeading"))
+
+    story.append(para(
+        "FreshGuard AI is a machine learning-based platform designed "
+        "to assess food freshness through image analysis and "
+        "environmental storage data. It brings together two independent "
+        "prediction systems to provide complementary insights into "
+        "food quality and spoilage."
+    ))
+
+    story.append(para(
+        "The platform consists of AgriFreshNET, a computer vision model "
+        "for classifying food freshness from images, and IntelliStore, "
+        "an environmental prediction model that estimates spoilage "
+        "using storage-related variables."
+    ))
+
+    story.append(para(
+        "<b>Important:</b> The two models operate independently. "
+        "They use separate datasets and prediction pipelines; "
+        "the current platform does not perform multimodal data fusion."
+    ))
+
+    story.append(para("PLATFORM OVERVIEW", "SectionHeading"))
+
+    story.append(make_table([
+        ["Platform component", "Description"],
+        ["AI engines", "2 independent prediction models"],
+        ["AgriFreshNET dataset", "14,033 images across 24 classes"],
+        ["IntelliStore dataset", "250 laboratory observations"],
+        ["Vision classification", "8 food categories × 3 freshness stages"],
+        ["Environmental inputs", "Fruit, temperature, humidity, CO2 and storage days"]
+    ], [48 * mm, 115 * mm]))
+
+    story.append(Spacer(1, 7))
+
+    story.append(para(
+        f"Report generated: {date.today().strftime('%d %B %Y')}",
+        "SmallNote"
+    ))
+
+    # -------------------------------------------------
+    # SYSTEM ARCHITECTURE
+    # -------------------------------------------------
+
+    story.append(para("1. SYSTEM ARCHITECTURE", "SectionHeading"))
+
+    story.append(para(
+        "<b>AgriFreshNET:</b> Accepts a food image and predicts its "
+        "food category and freshness stage."
+    ))
+
+    story.append(para(
+        "<b>IntelliStore:</b> Accepts environmental and storage "
+        "conditions and predicts whether the food is spoiled."
+    ))
+
+    story.append(para(
+        "These pipelines are designed to provide complementary "
+        "information. Their predictions are not combined into a "
+        "single fused model output."
+    ))
+
+    # -------------------------------------------------
+    # AGRIFRESHNET
+    # -------------------------------------------------
+
+    story.append(para("2. AGRIFRESHNET — VISION INTELLIGENCE", "SectionHeading"))
+
+    story.append(para(
+        "AgriFreshNET is a computer vision model designed to classify "
+        "food freshness using image data."
+    ))
+
+    story.append(para("Dataset and classification", "SubHeading"))
+
+    story.append(make_table([
+        ["Parameter", "Details"],
+        ["Total images", "14,033"],
+        ["Classification classes", "24"],
+        ["Food categories", "8"],
+        ["Freshness stages", "Fresh, Semi-Fresh and Rotten"],
+        ["Training images", "8,971"],
+        ["Validation images", "2,297"],
+        ["Test images", "2,765"]
+    ], [55 * mm, 108 * mm]))
+
+    story.append(para("Model architecture", "SubHeading"))
+
+    story.append(para(
+        "The implemented AgriFreshCNN architecture uses four "
+        "convolutional blocks with batch normalisation, ReLU activation "
+        "and max pooling. The feature extraction layers progress through "
+        "32, 64, 128 and 256 channels, followed by adaptive average "
+        "pooling and a fully connected classification head."
+    ))
+
+    story.append(para(
+        "The classifier maps the extracted features to 24 output "
+        "classes. The model contains approximately 425,368 parameters."
+    ))
+
+    story.append(para("Held-out test performance", "SubHeading"))
+
+    story.append(make_table([
+        ["Evaluation metric", "Result"],
+        ["Accuracy", "87.34%"],
+        ["Macro Precision", "87.04%"],
+        ["Macro Recall", "86.77%"],
+        ["Macro F1-score", "86.66%"],
+        ["Correct predictions", "2,415"],
+        ["Incorrect predictions", "350"],
+        ["Test samples", "2,765"]
+    ], [70 * mm, 93 * mm]))
+
+    story.append(Spacer(1, 6))
+
+    story.append(para(
+        "These results represent the held-out test evaluation of "
+        "the implemented custom CNN model."
+    ))
+
+    # -------------------------------------------------
+    # INTELLISTORE
+    # -------------------------------------------------
+
+    story.append(para("3. INTELLISTORE — STORAGE INTELLIGENCE", "SectionHeading"))
+
+    story.append(para(
+        "IntelliStore is an environmental spoilage prediction model "
+        "that evaluates storage-related conditions to estimate "
+        "whether a food sample is spoiled."
+    ))
+
+    story.append(para("Dataset and input variables", "SubHeading"))
+
+    story.append(make_table([
+        ["Parameter", "Details"],
+        ["Total observations", "250"],
+        ["Food categories", "10"],
+        ["Target classes", "Not Spoiled and Spoiled"],
+        ["Input variables", "Fruit, Temp, Humidity, CO2 and Days"],
+        ["Training observations", "202"],
+        ["Test observations", "48"],
+        ["Split strategy", "Grouped stratified split"]
+    ], [55 * mm, 108 * mm]))
+
+    story.append(para("Model selection", "SubHeading"))
+
+    story.append(para(
+        "Logistic Regression, Random Forest, XGBoost and Support Vector "
+        "Machine (SVM) models were investigated. Model selection "
+        "included grouped cross-validation and hyperparameter tuning."
+    ))
+
+    story.append(para(
+        "The linear SVM was selected as the leading candidate based "
+        "on its cross-validation stability and held-out test results. "
+        "The dataset is small, so these results should be interpreted "
+        "as preliminary model evaluation rather than broad evidence "
+        "of real-world generalisation."
+    ))
+
+    story.append(para("Held-out test performance", "SubHeading"))
+
+    story.append(make_table([
+        ["Evaluation metric", "Result"],
+        ["Accuracy", "85.42%"],
+        ["Precision", "85.71%"],
+        ["Recall", "81.82%"],
+        ["F1-score", "83.72%"],
+        ["ROC-AUC", "0.9126"],
+        ["Grouped CV ROC-AUC", "0.9460 ± 0.0222"],
+        ["Correct predictions", "41 of 48"],
+        ["Spoiled samples detected", "18 of 22"],
+        ["False negatives", "4"]
+    ], [70 * mm, 93 * mm]))
+
+    story.append(Spacer(1, 6))
+
+    story.append(para(
+        "The held-out test set contained 48 observations. "
+        "The grouped cross-validation result was calculated on "
+        "the training data."
+    ))
+
+    # -------------------------------------------------
+    # FEATURE IMPORTANCE
+    # -------------------------------------------------
+
+    story.append(para("4. FEATURE IMPORTANCE", "SectionHeading"))
+
+    story.append(para(
+        "Permutation feature importance was examined for the "
+        "IntelliStore SVM model using the held-out test set. "
+        "The following values indicate the observed change in "
+        "model performance when each feature was permuted."
+    ))
+
+    story.append(make_table([
+        ["Feature", "Importance"],
+        ["Days", "0.4201"],
+        ["Fruit", "0.2904"],
+        ["Temperature", "0.2246"],
+        ["Humidity", "0.0236"],
+        ["CO2", "-0.0027"]
+    ], [70 * mm, 93 * mm]))
+
+    story.append(Spacer(1, 6))
+
+    story.append(para(
+        "Storage duration showed the largest permutation importance, "
+        "followed by fruit type and temperature. Humidity had a smaller "
+        "observed contribution, while CO2 showed an importance close "
+        "to zero in this evaluation."
+    ))
+
+    story.append(para(
+        "Feature importance describes predictive association within "
+        "the evaluated data. It does not establish causation, and "
+        "correlated features may share or mask predictive information."
+    ))
+
+    # -------------------------------------------------
+    # LIMITATIONS
+    # -------------------------------------------------
+
+    story.append(para("5. RESEARCH LIMITATIONS", "SectionHeading"))
+
+    limitations = [
+        "<b>Limited environmental dataset:</b> IntelliStore is based "
+        "on 250 laboratory observations across 10 food categories.",
+
+        "<b>External validation:</b> Further evaluation on larger, "
+        "independent and real-world datasets is required.",
+
+        "<b>Sensor integration:</b> The current IntelliStore workflow "
+        "uses user-provided environmental values; it is not a live "
+        "IoT sensor monitoring system.",
+
+        "<b>Image generalisation:</b> AgriFreshNET performance may "
+        "vary with lighting, image quality, camera conditions and "
+        "food appearance outside the training distribution.",
+
+        "<b>Independent pipelines:</b> The two models do not currently "
+        "share a joint multimodal prediction architecture.",
+
+        "<b>Prediction uncertainty:</b> Model confidence and estimated "
+        "probabilities are not guarantees of food safety or quality."
+    ]
+
+    for item in limitations:
+        story.append(para("• " + item))
+
+    # -------------------------------------------------
+    # DATA PROVENANCE
+    # -------------------------------------------------
+
+    story.append(para("6. DATA PROVENANCE", "SectionHeading"))
+
+    story.append(para(
+        "<b>IntelliStore dataset:</b> The environmental dataset was "
+        "obtained from the research repository associated with the "
+        "IntelliStore study."
+    ))
+
+    story.append(para(
+        "Research paper: Singha et al. (2023), "
+        "“IntelliStore: IoT and AI-based intelligent storage "
+        "monitoring for perishable food.”"
+    ))
+
+    story.append(para(
+        "DOI: 10.1002/itl2.402"
+    ))
+
+    story.append(para(
+        "Dataset repository: "
+        "https://github.com/shivamsingha/aiot-food-storage"
+    ))
+
+    story.append(para(
+        "<b>AgriFreshNET dataset:</b> Dataset split and audit details "
+        "are documented in the project's AgriFreshNET V5 final "
+        "manifest and associated audit records."
+    ))
+
+    story.append(para(
+        "<b>Project repository:</b> "
+        "https://github.com/Aadarshmishra13/freshguard-ai"
+    ))
+
+    # -------------------------------------------------
+    # CONCLUSION
+    # -------------------------------------------------
+
+    story.append(para("7. CONCLUSION", "SectionHeading"))
+
+    story.append(para(
+        "FreshGuard AI demonstrates an integrated platform interface "
+        "for two independent machine learning approaches to food "
+        "quality assessment. AgriFreshNET applies computer vision "
+        "to classify freshness stages, while IntelliStore evaluates "
+        "environmental storage information to estimate spoilage."
+    ))
+
+    story.append(para(
+        "The reported evaluations provide an initial technical "
+        "foundation for further development. Larger datasets, "
+        "external validation, real-world testing and sensor-based "
+        "integration are important next steps before deployment "
+        "in operational food quality workflows."
+    ))
+
+    story.append(Spacer(1, 12))
+
+    story.append(HRFlowable(
+        width="100%",
+        thickness=1,
+        color=teal,
+        spaceBefore=8,
+        spaceAfter=10
+    ))
+
+    story.append(para(
+        "<b>FRESHGUARD AI</b><br/>"
+        "Food Intelligence Reimagined",
+        "ReportSubtitle"
+    ))
+
+    doc.build(
+        story,
+        onFirstPage=page_decoration,
+        onLaterPages=page_decoration
+    )
+
+    buffer.seek(0)
+    return buffer.getvalue()
+
 
 # =====================================================
 # DESIGN SYSTEM
@@ -984,6 +1556,48 @@ st.divider()
 
 
 # =====================================================
+# RESEARCH REPORT DOWNLOAD
+# =====================================================
+
+st.markdown(
+    '<div class="section-eyebrow">PROJECT DOCUMENTATION</div>',
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    '<div class="section-heading">The research behind the intelligence.</div>',
+    unsafe_allow_html=True
+)
+
+report_col, download_col = st.columns([1.65, 1], gap="large")
+
+with report_col:
+    st.markdown("""
+    <div class="performance-panel">
+        <div class="performance-title">
+            📑 FreshGuard AI - Technical Research Report
+        </div>
+        <div class="performance-sub">
+            Model architectures · Dataset methodology · Evaluation results ·
+            Feature importance · Research limitations
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+with download_col:
+    st.write("")
+    st.download_button(
+        label="⬇️ Download Research Report (PDF)",
+        data=build_research_report(),
+        file_name="FreshGuard_AI_Technical_Research_Report.pdf",
+        mime="application/pdf",
+        use_container_width=True
+    )
+
+st.divider()
+
+
+# =====================================================
 # BATCH ANALYSIS
 # =====================================================
 
@@ -1035,5 +1649,6 @@ st.markdown("""
     DATA-DRIVEN INSIGHTS
 </div>
 """, unsafe_allow_html=True)
+
 
 
