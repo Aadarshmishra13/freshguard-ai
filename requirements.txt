@@ -1,1 +1,25 @@
 
+# Core data processing
+numpy
+pandas
+
+# Image processing
+Pillow
+opencv-python
+
+# Deep learning
+torch
+torchvision
+
+# Machine learning
+scikit-learn
+xgboost
+
+# Data visualisation
+matplotlib
+seaborn
+
+# Jupyter Notebook
+jupyter
+ipykernel
+
