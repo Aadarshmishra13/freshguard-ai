@@ -357,29 +357,31 @@ p {
 .metric-panel {
     background: linear-gradient(
         135deg,
-        rgba(20, 43, 57, 0.78),
-        rgba(9, 22, 34, 0.72)
+        rgba(25, 65, 78, 0.58),
+        rgba(12, 35, 52, 0.52)
     );
 
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(10px) saturate(145%);
+    -webkit-backdrop-filter: blur(10px) saturate(145%);
 
-    border: 1px solid rgba(56, 223, 255, 0.18);
+    border: 1px solid rgba(100, 230, 255, 0.25);
     border-radius: 16px;
     padding: 19px;
     min-height: 105px;
 
     box-shadow:
-        0 8px 28px rgba(0, 0, 0, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        0 8px 28px rgba(0, 0, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
 
-    transition: all .25s ease;
+    transition: all 0.25s ease;
 }
 
 .metric-panel:hover {
-    border-color: rgba(0, 245, 200, 0.4);
+    border-color: rgba(0, 245, 200, 0.48);
     transform: translateY(-3px);
-    box-shadow: 0 12px 32px rgba(0, 245, 200, 0.08);
+    box-shadow:
+        0 12px 32px rgba(0, 245, 200, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.13);
 }
 
 .metric-label {
