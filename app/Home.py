@@ -355,8 +355,11 @@ div[data-testid="stPageLink"] a {
     background: #102331 !important;
     color: #eaffff !important;
     border: 1px solid #24515b !important;
-    border-radius: 10px;
-    font-weight: 700;
+    border-radius: 8px;
+    font-size: 13px !important;
+    font-weight: 600;
+    padding: 6px 12px !important;
+    min-height: 0 !important;
     transition: all .25s ease;
 }
 
@@ -365,7 +368,7 @@ div[data-testid="stPageLink"] a:hover {
     background: #153b43 !important;
     border-color: #00d9bd !important;
     box-shadow: 0 0 18px rgba(0,245,200,.13);
-    transform: translateY(-2px);
+    transform: translateY(-1px);
     color: #ffffff !important;
 }
 
