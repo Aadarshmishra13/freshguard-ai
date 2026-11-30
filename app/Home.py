@@ -128,10 +128,24 @@ p {
     min-height: 355px;
     padding: 48px 44px;
     border-radius: 25px;
-    border: 1px solid rgba(0,245,200,.22);
+
     background:
-        linear-gradient(110deg, rgba(10,39,39,.97), rgba(9,24,39,.96) 65%, rgba(10,37,48,.95));
-    box-shadow: 0 20px 70px rgba(0,0,0,.25);
+        linear-gradient(
+            115deg,
+            rgba(19, 48, 62, 0.88),
+            rgba(12, 31, 48, 0.84) 65%,
+            rgba(14, 43, 57, 0.86)
+        );
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(56, 223, 255, 0.25);
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 35px rgba(0, 245, 200, 0.04);
 }
 
 .hero:before {
