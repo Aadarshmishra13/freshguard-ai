@@ -676,8 +676,8 @@ with left:
 
 with right:
 
-    st.markdown("""
-    <div class="glass-panel">
+    st.html("""
+<div class="glass-panel">
 
         <div class="section-eyebrow">MODEL INFORMATION</div>
 
@@ -707,7 +707,7 @@ with right:
         </p>
 
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     st.caption(
         "Research prototype based on 250 laboratory observations. "
