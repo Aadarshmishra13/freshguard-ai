@@ -391,10 +391,22 @@ p {
 
 
 .performance-panel {
-    background: linear-gradient(145deg, #101c29, #0a131e);
-    border: 1px solid rgba(56,223,255,.15);
-    border-radius: 17px;
+    background: linear-gradient(
+        135deg,
+        rgba(18, 39, 55, 0.82),
+        rgba(8, 20, 32, 0.76)
+    );
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(56, 223, 255, 0.20);
+    border-radius: 18px;
     padding: 21px;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .performance-title {
