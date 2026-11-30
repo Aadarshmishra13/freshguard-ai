@@ -456,8 +456,92 @@ div[data-testid="stMetricValue"] {
 div[data-testid="stVerticalBlock"] {
     gap: 0.8rem;
 }
+/* FLOATING FRUIT BACKGROUND */
+
+.fruit-float-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.fruit-float {
+    position: absolute;
+    opacity: 0.09;
+    font-size: 27px;
+    animation: fruitFloat 18s ease-in-out infinite;
+    filter: saturate(0.65);
+}
+
+.fruit-float:nth-child(1) {
+    top: 16%;
+    left: 8%;
+    animation-delay: 0s;
+}
+
+.fruit-float:nth-child(2) {
+    top: 30%;
+    right: 9%;
+    animation-delay: -4s;
+    font-size: 32px;
+}
+
+.fruit-float:nth-child(3) {
+    top: 65%;
+    left: 13%;
+    animation-delay: -8s;
+    font-size: 24px;
+}
+
+.fruit-float:nth-child(4) {
+    top: 78%;
+    right: 14%;
+    animation-delay: -12s;
+}
+
+.fruit-float:nth-child(5) {
+    top: 48%;
+    right: 25%;
+    animation-delay: -6s;
+    font-size: 22px;
+}
+
+.fruit-float:nth-child(6) {
+    top: 12%;
+    right: 38%;
+    animation-delay: -10s;
+    font-size: 25px;
+}
+
+@keyframes fruitFloat {
+    0%, 100% {
+        transform: translateY(0px) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-18px) rotate(5deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fruit-float {
+        animation: none;
+    }
+}
 </style>
 """, unsafe_allow_html=True)
+
+
+st.html("""
+<div class="fruit-float-layer" aria-hidden="true">
+    <span class="fruit-float">🍎</span>
+    <span class="fruit-float">🍌</span>
+    <span class="fruit-float">🍇</span>
+    <span class="fruit-float">🥭</span>
+    <span class="fruit-float">🍋</span>
+    <span class="fruit-float">🍓</span>
+</div>
+""")
 
 
 # =====================================================
