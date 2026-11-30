@@ -431,7 +431,7 @@ with st.sidebar:
 # HERO
 # =====================================================
 
-st.markdown("""
+st.html("""
 <div class="hero">
     <div class="hero-content">
         <div class="eyebrow">NEXT-GENERATION FOOD INTELLIGENCE</div>
@@ -455,10 +455,8 @@ st.markdown("""
         </div>
     </div>
 </div>
-""", unsafe_allow_html=True)
+""")
 
-st.write("")
-st.write("")
 
 
 # =====================================================
