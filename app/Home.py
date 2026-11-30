@@ -2,34 +2,36 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="FreshGuard AI | Food Intelligence",
+    page_title="FreshGuard AI | Intelligence Platform",
     page_icon="🥬",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# ---------------- CUSTOM STYLING ----------------
+# =====================================================
+# DESIGN SYSTEM
+# =====================================================
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-    --bg: #071111;
-    --panel: #0d1c1b;
-    --panel2: #102321;
-    --teal: #00e6c3;
-    --cyan: #36dfff;
-    --emerald: #00c98d;
-    --muted: #91aaa5;
-    --white: #eafffa;
+    --bg: #050b12;
+    --surface: #0b1520;
+    --surface2: #101f2c;
+    --teal: #00f5c8;
+    --cyan: #38dfff;
+    --green: #00d995;
+    --muted: #8296a8;
+    --white: #edf9ff;
 }
 
 .stApp {
     background:
-        radial-gradient(ellipse at 10% 0%, #07352e 0%, transparent 35%),
-        radial-gradient(ellipse at 95% 25%, #062b3c 0%, transparent 32%),
-        var(--bg);
+        radial-gradient(ellipse at 5% 5%, rgba(0,245,200,.09), transparent 30%),
+        radial-gradient(ellipse at 95% 15%, rgba(56,223,255,.08), transparent 28%),
+        #050b12;
     color: var(--white);
     font-family: 'DM Sans', sans-serif;
 }
@@ -39,12 +41,12 @@ st.markdown("""
 }
 
 [data-testid="stSidebar"] {
-    background: #091716;
-    border-right: 1px solid #17443d;
+    background: #080f18;
+    border-right: 1px solid rgba(0,245,200,.13);
 }
 
 [data-testid="stSidebar"] * {
-    color: var(--white);
+    color: #eaf7fa;
 }
 
 h1, h2, h3 {
@@ -52,331 +54,622 @@ h1, h2, h3 {
     color: var(--white) !important;
 }
 
-.hero {
-    padding: 48px 35px 42px 35px;
-    border: 1px solid #17665a;
-    border-radius: 22px;
-    background: linear-gradient(120deg, #102b27 0%, #0b1c25 60%, #102a35 100%);
-    box-shadow: 0 0 45px rgba(0, 230, 195, 0.08);
-    position: relative;
-    overflow: hidden;
+p {
+    color: #a8bac8;
 }
 
-.hero:after {
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1450px;
+}
+
+/* SIDEBAR */
+
+.brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #edfffc;
+}
+
+.brand span {
+    color: var(--teal);
+}
+
+.brand-sub {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #668b91;
+    margin-top: 3px;
+}
+
+.sidebar-note {
+    background: rgba(0,245,200,.05);
+    border: 1px solid rgba(0,245,200,.15);
+    border-radius: 12px;
+    padding: 13px;
+    color: #91b2b7;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 355px;
+    padding: 48px 44px;
+    border-radius: 25px;
+    border: 1px solid rgba(0,245,200,.22);
+    background:
+        linear-gradient(110deg, rgba(10,39,39,.97), rgba(9,24,39,.96) 65%, rgba(10,37,48,.95));
+    box-shadow: 0 20px 70px rgba(0,0,0,.25);
+}
+
+.hero:before {
     content: "";
     position: absolute;
-    width: 240px;
-    height: 240px;
-    right: -65px;
-    top: -90px;
+    width: 390px;
+    height: 390px;
+    right: -110px;
+    top: -125px;
     border-radius: 50%;
-    border: 1px solid rgba(0,230,195,0.22);
-    box-shadow: 0 0 55px rgba(0,230,195,0.10);
+    border: 1px solid rgba(0,245,200,.18);
+    box-shadow:
+        0 0 0 35px rgba(0,245,200,.025),
+        0 0 0 75px rgba(56,223,255,.025),
+        0 0 100px rgba(0,245,200,.10);
+    animation: orbit 12s linear infinite;
+}
+
+@keyframes orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
 }
 
 .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
     color: var(--teal);
-    font-size: 11px;
+    font-size: 10px;
+    font-weight: 800;
     letter-spacing: 3px;
-    font-weight: 700;
-    text-transform: uppercase;
 }
 
-.hero-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(36px, 5vw, 62px);
+.eyebrow:before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--teal);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--teal);
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 64px);
     line-height: 1.08;
-    font-weight: 700;
-    margin: 18px 0;
-    color: #f0fffc;
+    letter-spacing: -2.5px;
+    margin: 23px 0 15px 0;
 }
 
-.gradient-text {
-    background: linear-gradient(90deg, #00e6c3, #36dfff);
+.hero h1 span {
+    background: linear-gradient(90deg, #00f5c8, #38dfff);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .hero-description {
-    max-width: 680px;
-    color: #b1cbc5;
-    font-size: 16px;
-    line-height: 1.8;
+    font-size: 15px;
+    line-height: 1.85;
+    color: #a9c1cb;
+    max-width: 590px;
 }
 
-.section-label {
-    color: #00e6c3;
-    letter-spacing: 2px;
+.hero-bottom {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+}
+
+.hero-chip {
+    padding: 8px 13px;
+    border-radius: 30px;
+    background: rgba(0,245,200,.07);
+    border: 1px solid rgba(0,245,200,.2);
+    color: #9ff9e9;
     font-size: 11px;
+}
+
+/* SECTION LABELS */
+
+.section-eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: var(--teal);
+    margin-bottom: 7px;
+}
+
+.section-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 27px;
     font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 8px;
+    color: #edf9ff;
+    letter-spacing: -.7px;
 }
 
-.model-card {
-    background: linear-gradient(145deg, #102522, #0b191e);
-    border: 1px solid #1c5148;
-    border-radius: 18px;
-    padding: 25px;
-    min-height: 235px;
-    transition: all 0.25s ease;
+.section-description {
+    color: #8298a8;
+    font-size: 13px;
+    margin-top: 5px;
+    margin-bottom: 20px;
 }
 
-.model-card:hover {
-    border-color: #00e6c3;
-    box-shadow: 0 0 28px rgba(0,230,195,0.12);
-    transform: translateY(-3px);
-}
+/* MODEL CARDS */
 
-.model-icon {
-    font-size: 28px;
-    margin-bottom: 15px;
-}
-
-.model-card h3 {
-    margin: 5px 0 10px 0;
-    font-size: 22px;
-}
-
-.model-card p {
-    color: #a8c0bb;
-    line-height: 1.7;
-    font-size: 14px;
-}
-
-.tag {
-    display: inline-block;
-    color: #00e6c3;
-    border: 1px solid #17665a;
-    background: rgba(0,230,195,0.07);
-    padding: 5px 10px;
+.engine-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 285px;
+    padding: 27px;
     border-radius: 20px;
+    background: linear-gradient(145deg, #101f2b, #0a141e);
+    border: 1px solid rgba(255,255,255,.09);
+    transition: all .25s ease;
+}
+
+.engine-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0,245,200,.55);
+    box-shadow: 0 15px 40px rgba(0,245,200,.08);
+}
+
+.engine-card.vision {
+    border-top: 2px solid #00f5c8;
+}
+
+.engine-card.storage {
+    border-top: 2px solid #38dfff;
+}
+
+.engine-icon {
+    font-size: 31px;
+    margin-bottom: 17px;
+}
+
+.engine-tag {
+    color: #00eac4;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.storage .engine-tag {
+    color: #38dfff;
+}
+
+.engine-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #f1fbff;
+    margin: 8px 0;
+}
+
+.engine-description {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #9cb0bf;
+    min-height: 70px;
+}
+
+.engine-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,.08);
+    margin-top: 19px;
+    padding-top: 15px;
+}
+
+.engine-stat {
+    color: #d8e9ed;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.engine-status {
+    color: #00e5ae;
     font-size: 10px;
     letter-spacing: 1px;
-    margin-bottom: 10px;
 }
 
-.info-panel {
-    background: #0c1c1b;
-    border: 1px solid #183e38;
-    border-radius: 16px;
-    padding: 22px;
-    min-height: 130px;
+/* OVERVIEW METRICS */
+
+.metric-panel {
+    background: linear-gradient(145deg, #101e29, #0a141e);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 15px;
+    padding: 19px;
+    min-height: 105px;
 }
 
-.info-panel p {
-    color: #a8c0bb;
-    font-size: 14px;
-    line-height: 1.7;
+.metric-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #8198a8;
+    text-transform: uppercase;
 }
 
-.stTabs [data-baseweb="tab-list"] {
-    gap: 12px;
-    border-bottom: 1px solid #21443e;
+.metric-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: #edffff;
+    margin-top: 9px;
 }
 
-.stTabs [data-baseweb="tab"] {
-    color: #9ab7af;
-    font-weight: 600;
+.metric-caption {
+    font-size: 10px;
+    color: #00dcb8;
+    margin-top: 3px;
 }
 
-.stTabs [aria-selected="true"] {
-    color: #00e6c3 !important;
+/* PERFORMANCE */
+
+.performance-panel {
+    background: #0b1722;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 17px;
+    padding: 21px;
 }
 
-div.stButton > button {
-    background: linear-gradient(90deg, #00b98b, #00cfc1);
-    color: #041512;
+.performance-title {
+    color: #eafaff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.performance-sub {
+    color: #8096a6;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* NAVIGATION BUTTONS */
+
+div.stButton > button,
+div[data-testid="stPageLink"] a {
+    background: linear-gradient(100deg, #00d9aa, #00c9d8);
+    color: #04130f !important;
     border: none;
     border-radius: 10px;
-    font-weight: 700;
-    padding: 10px 22px;
+    font-weight: 800;
+    transition: all .2s ease;
 }
 
-div.stButton > button:hover {
-    background: linear-gradient(90deg, #00d6a2, #36dfff);
-    color: #041512;
-    box-shadow: 0 0 20px rgba(0,230,195,0.25);
+div.stButton > button:hover,
+div[data-testid="stPageLink"] a:hover {
+    box-shadow: 0 0 22px rgba(0,245,200,.25);
+    transform: translateY(-2px);
+    color: #04130f !important;
+}
+
+div[data-testid="stPageLink"] a {
+    padding: 10px 15px;
+}
+
+/* DIVIDER AND FOOTER */
+
+hr {
+    border-color: rgba(255,255,255,.08) !important;
 }
 
 .footer {
     text-align: center;
-    color: #64847c;
-    font-size: 12px;
-    padding: 25px 0 10px 0;
-    border-top: 1px solid #183a34;
+    padding: 28px 0 5px;
+    color: #627c8a;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+}
+
+@media (max-width: 700px) {
+    .hero { padding: 30px 23px; }
+    .hero h1 { font-size: 39px; }
 }
 </style>
 """, unsafe_allow_html=True)
 
 
-# ---------------- SIDEBAR ----------------
+# =====================================================
+# SIDEBAR
+# =====================================================
 
 with st.sidebar:
-    st.markdown("## 🥬 FRESHGUARD")
-    st.markdown(
-        "<span style='color:#00e6c3;letter-spacing:2px;"
-        "font-size:10px;'>FOOD INTELLIGENCE SYSTEM</span>",
-        unsafe_allow_html=True
-    )
+    st.markdown("""
+    <div class="brand">FRESH<span>GUARD</span> AI</div>
+    <div class="brand-sub">FOOD INTELLIGENCE PLATFORM</div>
+    """, unsafe_allow_html=True)
+
+    st.write("")
+    st.divider()
+
+    st.markdown("### EXPLORE")
+
+    st.page_link("Home.py", label="Overview", icon="🏠")
+    st.page_link("pages/1_AgriFreshNET.py", label="AgriFreshNET", icon="📷")
+    st.page_link("pages/2_IntelliStore.py", label="IntelliStore", icon="🌡️")
+    st.page_link("pages/3_Analytics.py", label="Analytics", icon="📊")
+    st.page_link("pages/4_Batch_Analysis.py", label="Batch Analysis", icon="📁")
 
     st.divider()
 
-    st.markdown("### NAVIGATION")
-    st.markdown("◈  Overview")
-    st.markdown("◈  AgriFreshNET")
-    st.markdown("◈  IntelliStore")
-    st.markdown("◈  Analytics")
-
-    st.divider()
-
-    st.markdown(
-        "<p style='color:#819c95;font-size:12px;'>"
-        "Independent AI prediction engines<br>"
-        "Vision + Environmental Intelligence"
-        "</p>",
-        unsafe_allow_html=True
-    )
+    st.markdown("""
+    <div class="sidebar-note">
+    <span style="color:#00f5c8;font-weight:800;">SYSTEM ARCHITECTURE</span><br><br>
+    ◈ Vision intelligence<br>
+    ◈ Environmental intelligence<br>
+    ◈ Independent prediction engines<br><br>
+    <span style="color:#607e8a;">Research-oriented AI platform</span>
+    </div>
+    """, unsafe_allow_html=True)
 
 
-# ---------------- HERO ----------------
+# =====================================================
+# HERO
+# =====================================================
 
 st.markdown("""
 <div class="hero">
-    <div class="eyebrow">NEXT-GENERATION FOOD INTELLIGENCE</div>
-    <div class="hero-title">
-        Understand freshness.<br>
-        <span class="gradient-text">Predict spoilage.</span>
-    </div>
-    <div class="hero-description">
-        An intelligent food quality assessment platform combining
-        computer vision and environmental machine learning to
-        deliver data-driven insights into food freshness and
-        storage conditions.
+    <div class="hero-content">
+        <div class="eyebrow">NEXT-GENERATION FOOD INTELLIGENCE</div>
+
+        <h1>
+            Understand freshness.<br>
+            <span>Predict spoilage.</span>
+        </h1>
+
+        <div class="hero-description">
+            A smarter approach to food quality assessment.
+            Explore visual freshness classification and
+            environmental spoilage prediction through two
+            independent machine learning engines.
+        </div>
+
+        <div class="hero-bottom">
+            <div class="hero-chip">◈ COMPUTER VISION</div>
+            <div class="hero-chip">◈ MACHINE LEARNING</div>
+            <div class="hero-chip">◈ FOOD QUALITY ANALYTICS</div>
+        </div>
     </div>
 </div>
 """, unsafe_allow_html=True)
 
 st.write("")
+st.write("")
 
 
-# ---------------- MODEL ENGINES ----------------
+# =====================================================
+# PLATFORM OVERVIEW
+# =====================================================
 
-st.markdown('<div class="section-label">THE INTELLIGENCE ENGINES</div>',
+st.markdown('<div class="section-eyebrow">PLATFORM AT A GLANCE</div>',
             unsafe_allow_html=True)
 
-st.header("Two models. One platform.")
+st.markdown('<div class="section-heading">Intelligence overview</div>',
+            unsafe_allow_html=True)
 
-col1, col2 = st.columns(2, gap="large")
+st.markdown(
+    '<div class="section-description">Two independent models powering the FreshGuard AI ecosystem.</div>',
+    unsafe_allow_html=True
+)
 
-with col1:
+m1, m2, m3, m4 = st.columns(4, gap="medium")
+
+metrics = [
+    ("01", "AI ENGINES", "2", "Independent models"),
+    ("02", "VISION CLASSES", "24", "8 food categories"),
+    ("03", "IMAGE DATASET", "14,033", "Training and evaluation images"),
+    ("04", "STORAGE RECORDS", "250", "Laboratory observations")
+]
+
+for col, item in zip([m1, m2, m3, m4], metrics):
+    with col:
+        st.markdown(f"""
+        <div class="metric-panel">
+            <div class="metric-label">{item[1]}</div>
+            <div class="metric-value">{item[2]}</div>
+            <div class="metric-caption">{item[3]}</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+st.write("")
+st.write("")
+st.divider()
+
+
+# =====================================================
+# INTELLIGENCE ENGINES
+# =====================================================
+
+st.markdown('<div class="section-eyebrow">CORE TECHNOLOGY</div>',
+            unsafe_allow_html=True)
+
+st.markdown('<div class="section-heading">Meet your intelligence engines.</div>',
+            unsafe_allow_html=True)
+
+st.markdown(
+    '<div class="section-description">Choose an engine to start analysing food quality.</div>',
+    unsafe_allow_html=True
+)
+
+vision_col, storage_col = st.columns(2, gap="large")
+
+with vision_col:
     st.markdown("""
-    <div class="model-card">
-        <div class="model-icon">◈ 📷</div>
-        <div class="tag">COMPUTER VISION</div>
-        <h3>AgriFreshNET</h3>
-        <p>
-            Analyse food images using a deep learning vision model.
-            Identify food categories and classify freshness into
-            Fresh, Nearing Spoilage, or Spoiled.
-        </p>
-        <p style="color:#00e6c3;font-weight:600;">
-            24 classification classes
-        </p>
+    <div class="engine-card vision">
+        <div class="engine-icon">◈ 📷</div>
+        <div class="engine-tag">01 / COMPUTER VISION</div>
+        <div class="engine-title">AgriFreshNET</div>
+        <div class="engine-description">
+            Upload a food image and let the deep learning model
+            identify its food category and estimate its freshness stage.
+        </div>
+        <div class="engine-footer">
+            <div class="engine-stat">24 classification classes</div>
+            <div class="engine-status">● MODEL AVAILABLE</div>
+        </div>
     </div>
     """, unsafe_allow_html=True)
 
-with col2:
+    st.page_link(
+        "pages/1_AgriFreshNET.py",
+        label="Launch AgriFreshNET",
+        icon="↗",
+        use_container_width=True
+    )
+
+with storage_col:
     st.markdown("""
-    <div class="model-card">
-        <div class="model-icon">◈ 🌡️</div>
-        <div class="tag">ENVIRONMENTAL INTELLIGENCE</div>
-        <h3>IntelliStore</h3>
-        <p>
-            Evaluate environmental storage conditions through
-            temperature, humidity, storage duration, and CO₂
-            measurements to estimate spoilage risk.
-        </p>
-        <p style="color:#36dfff;font-weight:600;">
-            4 environmental input features
-        </p>
+    <div class="engine-card storage">
+        <div class="engine-icon">◈ 🌡️</div>
+        <div class="engine-tag">02 / ENVIRONMENTAL INTELLIGENCE</div>
+        <div class="engine-title">IntelliStore</div>
+        <div class="engine-description">
+            Evaluate storage conditions using temperature, humidity,
+            carbon dioxide concentration and storage duration.
+        </div>
+        <div class="engine-footer">
+            <div class="engine-stat">5 model input variables</div>
+            <div class="engine-status" style="color:#38dfff;">● MODEL AVAILABLE</div>
+        </div>
     </div>
     """, unsafe_allow_html=True)
+
+    st.page_link(
+        "pages/2_IntelliStore.py",
+        label="Launch IntelliStore",
+        icon="↗",
+        use_container_width=True
+    )
 
 st.write("")
 st.divider()
 
 
-# ---------------- INTERACTIVE INFORMATION ----------------
+# =====================================================
+# PERFORMANCE
+# =====================================================
 
-st.markdown('<div class="section-label">EXPLORE THE PLATFORM</div>',
+st.markdown('<div class="section-eyebrow">MODEL EVALUATION</div>',
             unsafe_allow_html=True)
 
-st.header("Inside FreshGuard AI")
+st.markdown('<div class="section-heading">Performance snapshot.</div>',
+            unsafe_allow_html=True)
 
-tab1, tab2, tab3 = st.tabs([
-    "◈  Vision Intelligence",
-    "◈  Storage Intelligence",
-    "◈  Platform Architecture"
-])
+st.markdown("""
+<div class="section-description">
+Held-out test-set results. Each model was evaluated on a different dataset.
+These figures should not be interpreted as a direct head-to-head benchmark.
+</div>
+""", unsafe_allow_html=True)
 
-with tab1:
-    st.subheader("AgriFreshNET")
-    st.write(
-        "The vision engine analyses visual characteristics of food "
-        "and predicts one of three freshness stages."
+p1, p2 = st.columns(2, gap="large")
+
+with p1:
+    st.markdown("""
+    <div class="performance-panel">
+        <div class="performance-title">📷 AgriFreshNET</div>
+        <div class="performance-sub">Custom CNN · 2,765 test images</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.metric("Test Accuracy", "87.34%")
+    st.progress(0.8734)
+    st.caption("Macro F1-score: 86.66%")
+
+with p2:
+    st.markdown("""
+    <div class="performance-panel">
+        <div class="performance-title">🌡️ IntelliStore</div>
+        <div class="performance-sub">Linear SVM · 48 test observations</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.metric("Test Accuracy", "85.42%")
+    st.progress(0.8542)
+    st.caption("F1-score: 83.72%")
+
+st.write("")
+st.page_link(
+    "pages/3_Analytics.py",
+    label="Explore detailed model analytics",
+    icon="📊"
+)
+
+st.divider()
+
+
+# =====================================================
+# BATCH ANALYSIS
+# =====================================================
+
+left, right = st.columns([1.5, 1], gap="large")
+
+with left:
+    st.markdown('<div class="section-eyebrow">BULK INTELLIGENCE</div>',
+                unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class="section-heading">Analyse beyond a single sample.</div>
+    <p style="font-size:13px;line-height:1.8;color:#91a8b7;">
+    Process multiple storage observations in one workflow.
+    Upload a CSV, generate individual IntelliStore predictions,
+    and export the resulting analysis.
+    </p>
+    """, unsafe_allow_html=True)
+
+    st.page_link(
+        "pages/4_Batch_Analysis.py",
+        label="Open Batch Analysis",
+        icon="📁"
     )
 
-    a, b, c = st.columns(3)
-
-    a.markdown('<div class="info-panel"><h3>01</h3><p>Fresh</p></div>',
-               unsafe_allow_html=True)
-    b.markdown('<div class="info-panel"><h3>02</h3><p>Nearing Spoilage</p></div>',
-               unsafe_allow_html=True)
-    c.markdown('<div class="info-panel"><h3>03</h3><p>Spoiled</p></div>',
-               unsafe_allow_html=True)
-
-with tab2:
-    st.subheader("IntelliStore")
-    st.write(
-        "The environmental engine uses storage-related measurements "
-        "to predict whether food is likely to be spoiled."
-    )
-
-    a, b, c, d = st.columns(4)
-
-    a.markdown('<div class="info-panel"><h3>°C</h3><p>Temperature</p></div>',
-               unsafe_allow_html=True)
-    b.markdown('<div class="info-panel"><h3>%</h3><p>Humidity</p></div>',
-               unsafe_allow_html=True)
-    c.markdown('<div class="info-panel"><h3>⌛</h3><p>Storage duration</p></div>',
-               unsafe_allow_html=True)
-    d.markdown('<div class="info-panel"><h3>CO₂</h3><p>Carbon dioxide</p></div>',
-               unsafe_allow_html=True)
-
-with tab3:
-    st.subheader("Independent prediction architecture")
-    st.write(
-        "AgriFreshNET and IntelliStore operate as separate prediction "
-        "systems. Their outputs can be presented together for a broader "
-        "view of food quality, without implying a trained fusion model."
-    )
-
-    st.code(
-        "Food Image  →  AgriFreshNET  →  Freshness Prediction\n\n"
-        "Storage Data →  IntelliStore  →  Spoilage Prediction",
-        language="text"
-    )
+with right:
+    st.markdown("""
+    <div class="engine-card" style="min-height:180px;">
+        <div class="engine-icon">📂</div>
+        <div class="engine-tag">INTELLISTORE WORKFLOW</div>
+        <div class="engine-title" style="font-size:20px;">Batch Processing</div>
+        <div class="engine-description" style="min-height:0;">
+            CSV upload · Bulk prediction · Result export
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
 
-# ---------------- FOOTER ----------------
+# =====================================================
+# FOOTER
+# =====================================================
 
 st.markdown("""
 <div class="footer">
-    FRESHGUARD AI &nbsp; | &nbsp; FOOD INTELLIGENCE REIMAGINED<br>
-    <span style="color:#45675f;">
-        Vision Intelligence • Environmental Intelligence • Data-driven Insights
-    </span>
+    FRESHGUARD AI &nbsp; · &nbsp; FOOD INTELLIGENCE REIMAGINED<br><br>
+    VISION INTELLIGENCE &nbsp; | &nbsp;
+    ENVIRONMENTAL INTELLIGENCE &nbsp; | &nbsp;
+    DATA-DRIVEN INSIGHTS
 </div>
 """, unsafe_allow_html=True)
 
