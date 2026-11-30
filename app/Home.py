@@ -571,6 +571,34 @@ div[data-testid="stVerticalBlock"] {
     animation-delay: -14s;
 }
 
+.fruit-float:nth-child(15) {
+    top: 55%;
+    left: 4%;
+    font-size: 38px;
+    animation-delay: -6s;
+}
+
+.fruit-float:nth-child(16) {
+    top: 10%;
+    left: 52%;
+    font-size: 34px;
+    animation-delay: -12s;
+}
+
+.fruit-float:nth-child(17) {
+    top: 88%;
+    right: 5%;
+    font-size: 40px;
+    animation-delay: -3s;
+}
+
+.fruit-float:nth-child(18) {
+    top: 62%;
+    left: 56%;
+    font-size: 36px;
+    animation-delay: -15s;
+}
+
 @keyframes fruitFloat {
     0%, 100% {
         transform: translateY(0px) rotate(-5deg);
@@ -605,6 +633,10 @@ st.html("""
     <span class="fruit-float">🍐</span>
     <span class="fruit-float">🫐</span>
     <span class="fruit-float">🥝</span>
+    <span class="fruit-float">🍍</span>
+    <span class="fruit-float">🍈</span>
+    <span class="fruit-float">🍊</span>
+    <span class="fruit-float">🍒</span>
 </div>
 """)
 
