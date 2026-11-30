@@ -23,3 +23,4 @@ seaborn
 jupyter
 ipykernel
 
+streamlit
