@@ -27,6 +27,31 @@ st.markdown("""
     --white: #edf9ff;
 }
 
+/* TYPOGRAPHY SYSTEM */
+
+html, body, [class*="css"] {
+    font-family: 'DM Sans', sans-serif !important;
+}
+
+h1, h2, h3, h4,
+.hero h1,
+.section-title,
+.model-title {
+    font-family: 'Space Grotesk', sans-serif !important;
+    letter-spacing: -0.6px;
+}
+
+h1 {
+    font-weight: 700 !important;
+}
+
+h2, h3, h4 {
+    font-weight: 600 !important;
+}
+
+p, label, button, input, textarea {
+    font-family: 'DM Sans', sans-serif !important;
+}
 .stApp {
     background:
         radial-gradient(ellipse at 5% 5%, rgba(0,245,200,.09), transparent 30%),
