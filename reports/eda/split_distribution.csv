@@ -1,0 +1,4 @@
+final_split_v5,image_count,percentage
+train,8971,63.93
+validation,2297,16.37
+test,2765,19.7
