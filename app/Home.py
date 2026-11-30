@@ -341,11 +341,31 @@ p {
 /* OVERVIEW METRICS */
 
 .metric-panel {
-    background: linear-gradient(145deg, #101e29, #0a141e);
-    border: 1px solid rgba(255,255,255,.08);
-    border-radius: 15px;
+    background: linear-gradient(
+        135deg,
+        rgba(20, 43, 57, 0.78),
+        rgba(9, 22, 34, 0.72)
+    );
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(56, 223, 255, 0.18);
+    border-radius: 16px;
     padding: 19px;
     min-height: 105px;
+
+    box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+    transition: all .25s ease;
+}
+
+.metric-panel:hover {
+    border-color: rgba(0, 245, 200, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0, 245, 200, 0.08);
 }
 
 .metric-label {
