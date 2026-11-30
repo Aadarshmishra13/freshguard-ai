@@ -409,22 +409,21 @@ p {
 .performance-panel {
     background: linear-gradient(
         135deg,
-        rgba(18, 39, 55, 0.82),
-        rgba(8, 20, 32, 0.76)
+        rgba(25, 65, 78, 0.58),
+        rgba(12, 35, 52, 0.52)
     );
 
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(10px) saturate(145%);
+    -webkit-backdrop-filter: blur(10px) saturate(145%);
 
-    border: 1px solid rgba(56, 223, 255, 0.20);
+    border: 1px solid rgba(100, 230, 255, 0.25);
     border-radius: 18px;
     padding: 21px;
 
     box-shadow:
-        0 8px 30px rgba(0, 0, 0, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        0 8px 28px rgba(0, 0, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
-
 .performance-title {
     color: #f0fbff;
     font-family: 'Space Grotesk', sans-serif;
