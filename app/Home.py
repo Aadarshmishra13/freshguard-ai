@@ -225,7 +225,7 @@ p { color: #a8bac8; }
 
 .hero-visual {
     position: relative;
-    min-height: 175px;
+    min-height: 225px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -233,14 +233,13 @@ p { color: #a8bac8; }
 
 .holo-orbit {
     position: absolute;
-    width: 145px;
-    height: 145px;
-    border: 1px solid rgba(56,223,255,.32);
+    width: 195px;
+    height: 195px;
+    border: 1px solid rgba(56,223,255,.38);
     border-radius: 50%;
-    box-shadow: 0 0 28px rgba(0,245,200,.08);
+    box-shadow: 0 0 38px rgba(0,245,200,.12);
     animation: orbit 18s linear infinite;
 }
-
 .holo-orbit:before {
     content: "";
     position: absolute;
@@ -256,16 +255,16 @@ p { color: #a8bac8; }
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 5px;
-    max-width: 150px;
-    font-size: 34px;
-    filter: drop-shadow(0 0 9px rgba(0,245,200,.25));
+    gap: 8px;
+    max-width: 175px;
+    font-size: 43px;
+    filter: drop-shadow(0 0 12px rgba(0,245,200,.35));
     animation: fruitFloat 6s ease-in-out infinite;
 }
 
 .holo-label {
     position: absolute;
-    bottom: 0;
+    bottom: -15px;
     color: #64cfc9;
     font-size: 8px;
     letter-spacing: 1.7px;
