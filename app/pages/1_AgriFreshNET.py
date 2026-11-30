@@ -29,23 +29,22 @@ st.set_page_config(
 st.markdown("""
 <style>
 
-/* Main background */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
 .stApp {
     background:
-        radial-gradient(ellipse at 8% 0%, rgba(0, 190, 150, 0.13), transparent 34%),
-        radial-gradient(ellipse at 95% 18%, rgba(0, 150, 220, 0.12), transparent 32%),
+        radial-gradient(ellipse at 8% 0%, rgba(0,190,150,0.13), transparent 34%),
+        radial-gradient(ellipse at 95% 18%, rgba(0,150,220,0.12), transparent 32%),
         #07111c;
     color: #edf8f7;
 }
 
-/* Main content spacing */
 .block-container {
     padding-top: 2.2rem;
     padding-bottom: 3rem;
     max-width: 1450px;
 }
 
-/* Typography */
 html, body, [class*="css"] {
     font-family: 'DM Sans', sans-serif;
 }
@@ -59,7 +58,44 @@ p, label, .stMarkdown {
     color: #b5c9cb;
 }
 
-/* Eyebrow labels */
+/* ---------------- HERO ---------------- */
+
+.hero-card {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 34px;
+    border-radius: 24px;
+    background:
+        linear-gradient(115deg, rgba(15,48,53,0.90), rgba(12,30,48,0.88));
+    border: 1px solid rgba(74,208,188,0.23);
+    margin-bottom: 25px;
+    animation: heroGlow 5s ease-in-out infinite alternate;
+}
+
+.hero-card:after {
+    content: "◈";
+    position: absolute;
+    right: 38px;
+    top: 10px;
+    font-size: 145px;
+    color: rgba(33,224,192,0.055);
+    pointer-events: none;
+}
+
+.hero-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-copy {
+    flex: 1.3;
+    min-width: 0;
+}
+
 .page-eyebrow {
     color: #20e6c1;
     letter-spacing: 3px;
@@ -69,59 +105,14 @@ p, label, .stMarkdown {
     margin-bottom: 10px;
 }
 
-/* Hero */
-.hero-card {
-    position: relative;
-    overflow: hidden;
-    padding: 30px 34px;
-    border-radius: 24px;
-    background:
-        linear-gradient(115deg, rgba(15, 48, 53, 0.90), rgba(12, 30, 48, 0.88));
-    border: 1px solid rgba(74, 208, 188, 0.23);
-    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.20);
-    margin-bottom: 25px;
-}
-
-.hero-card:after {
-    content: "◈";
-    position: absolute;
-    right: 38px;
-    top: 10px;
-    font-size: 145px;
-    color: rgba(33, 224, 192, 0.055);
-    pointer-events: none;
-}
-
-.hero-title {
-    font-size: clamp(30px, 4vw, 43px);
-    line-height: 1.1;
-    font-weight: 800;
-    color: #f3fffd;
-    letter-spacing: -1.8px;
-    margin: 8px 0 12px;
-}
-
-.hero-title span {
-    background: linear-gradient(90deg, #36f0c5, #53cfff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.hero-description {
-    font-size: 14px;
-    color: #b1c9ca;
-    max-width: 650px;
-    line-height: 1.8;
-}
-
 .engine-status {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 7px 12px;
     border-radius: 30px;
-    background: rgba(0, 224, 177, 0.09);
-    border: 1px solid rgba(0, 224, 177, 0.22);
+    background: rgba(0,224,177,0.09);
+    border: 1px solid rgba(0,224,177,0.22);
     color: #55edc8;
     font-size: 10px;
     font-weight: 800;
@@ -134,19 +125,159 @@ p, label, .stMarkdown {
     border-radius: 50%;
     background: #27e9ac;
     box-shadow: 0 0 10px #27e9ac;
+    animation: statusPulse 1.8s ease-in-out infinite;
 }
 
-/* Glass panels */
+.hero-title {
+    font-size: clamp(30px,4vw,43px);
+    line-height: 1.1;
+    font-weight: 800;
+    color: #f3fffd;
+    letter-spacing: -1.8px;
+    margin: 17px 0 12px;
+}
+
+.hero-title span {
+    background: linear-gradient(90deg,#36f0c5,#53cfff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+    font-size: 14px;
+    color: #b1c9ca;
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+/* ---------------- HOLOGRAPHIC SCANNER ---------------- */
+
+.hologram-stage {
+    flex: 0.8;
+    min-width: 230px;
+    height: 245px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 700px;
+}
+
+.holo-grid {
+    position: absolute;
+    width: 235px;
+    height: 110px;
+    bottom: 13px;
+    background-image:
+        linear-gradient(rgba(35,229,207,0.16) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(35,229,207,0.16) 1px, transparent 1px);
+    background-size: 19px 19px;
+    transform: perspective(170px) rotateX(62deg);
+    mask-image: linear-gradient(to top,black,transparent);
+}
+
+.holo-ring {
+    position: absolute;
+    width: 185px;
+    height: 185px;
+    border: 1px solid rgba(44,235,207,0.42);
+    border-radius: 50%;
+    box-shadow:
+        0 0 16px rgba(35,225,200,0.12),
+        inset 0 0 18px rgba(35,225,200,0.08);
+}
+
+.holo-ring.one {
+    transform: rotateX(68deg) rotateZ(0deg);
+    animation: holoSpin 9s linear infinite;
+}
+
+.holo-ring.two {
+    width: 155px;
+    height: 155px;
+    border-color: rgba(66,194,255,0.48);
+    animation: holoSpinReverse 12s linear infinite;
+}
+
+.holo-ring.three {
+    width: 210px;
+    height: 210px;
+    border-style: dashed;
+    border-color: rgba(53,231,204,0.23);
+    animation: holoSpin 18s linear infinite;
+}
+
+.holo-core {
+    position: relative;
+    z-index: 2;
+    width: 115px;
+    height: 115px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(30,208,190,0.18),
+        rgba(13,54,72,0.25) 65%,
+        transparent
+    );
+    box-shadow: 0 0 40px rgba(27,224,196,0.16);
+    animation: holoFloat 3.5s ease-in-out infinite;
+}
+
+.holo-food {
+    font-size: 65px;
+    filter:
+        drop-shadow(0 0 9px rgba(63,255,220,0.6))
+        drop-shadow(0 0 22px rgba(33,205,255,0.25));
+}
+
+.holo-scanline {
+    position: absolute;
+    z-index: 3;
+    left: 20%;
+    right: 20%;
+    height: 2px;
+    top: 25%;
+    background: #55ffe1;
+    box-shadow:
+        0 0 8px #55ffe1,
+        0 0 20px #00e9ca;
+    animation: scanMove 3s ease-in-out infinite;
+}
+
+.holo-label {
+    position: absolute;
+    bottom: 0;
+    color: #52eccc;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(40,255,213,0.7);
+}
+
+.holo-coordinate {
+    position: absolute;
+    top: 22px;
+    right: 0;
+    color: rgba(115,226,220,0.7);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* ---------------- GLASS PANELS ---------------- */
+
 .glass-panel {
     background: linear-gradient(
         145deg,
-        rgba(25, 52, 62, 0.75),
-        rgba(13, 31, 45, 0.78)
+        rgba(25,52,62,0.75),
+        rgba(13,31,45,0.78)
     );
-    border: 1px solid rgba(115, 190, 194, 0.17);
+    border: 1px solid rgba(115,190,194,0.17);
     border-radius: 20px;
     padding: 23px;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.13);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.13);
     backdrop-filter: blur(15px);
     min-height: 100%;
 }
@@ -164,79 +295,53 @@ p, label, .stMarkdown {
     margin-bottom: 20px;
 }
 
-/* Upload area */
-[data-testid="stFileUploader"] {
-    background: rgba(6, 21, 32, 0.72);
-    border: 1px dashed rgba(49, 210, 188, 0.35);
-    border-radius: 15px;
-    padding: 13px;
-}
+/* ---------------- HOVER EFFECTS ---------------- */
 
-[data-testid="stFileUploader"] section {
-    background: transparent;
-}
-
-[data-testid="stFileUploader"] small {
-    color: #91aeb1 !important;
-}
-
-[data-testid="stFileUploaderDropzone"] {
-    background: rgba(11, 35, 43, 0.65);
-    border: 1px dashed rgba(49, 210, 188, 0.28);
-}
-
-/* Uploaded image */
-[data-testid="stImage"] img {
-    border-radius: 15px;
-}
-
-/* Buttons */
-div.stButton > button {
-    background: linear-gradient(100deg, #10c99d, #24c7d6);
-    color: #061820;
-    border: none;
-    border-radius: 12px;
-    padding: 0.65rem 1rem;
-    font-weight: 800;
-    letter-spacing: 0.2px;
-    transition: all 0.25s ease;
-}
-
-div.stButton > button:hover {
-    background: linear-gradient(100deg, #32edbc, #50d9ed);
-    color: #04151c;
-    box-shadow: 0 0 22px rgba(35, 224, 195, 0.25);
-    transform: translateY(-2px);
-}
-
-div.stButton > button:disabled {
-    background: #24383e;
-    color: #728b8f;
-    border: 1px solid #314b50;
-}
-
-/* Result cards */
+.glass-panel,
 .result-card {
-    height: 100%;
-    min-height: 132px;
-    padding: 20px;
-    border-radius: 17px;
-    background: linear-gradient(
-        145deg,
-        rgba(25, 58, 66, 0.80),
-        rgba(13, 32, 47, 0.83)
-    );
-    border: 1px solid rgba(95, 190, 186, 0.20);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
 }
 
-.result-label {
-    color: #91afb3;
-    font-size: 10px;
-    letter-spacing: 1.8px;
-    text-transform: uppercase;
-    font-weight: 750;
+.glass-panel:hover,
+.result-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(43,238,207,0.65);
+    box-shadow:
+        0 12px 30px rgba(0,0,0,0.25),
+        0 0 22px rgba(22,230,194,0.15),
+        inset 0 0 18px rgba(22,230,194,0.045);
 }
+
+.glass-panel::before,
+.result-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(77,255,220,0.08),
+        transparent
+    );
+    transition: left 0.65s ease;
+    pointer-events: none;
+}
+
+.glass-panel:hover::before,
+.result-card:hover::before {
+    left: 150%;
+}
+
+/* ---------------- MODEL METRICS ---------------- */
 
 .result-value {
     color: #46e9c4;
@@ -244,44 +349,6 @@ div.stButton > button:disabled {
     font-weight: 800;
     margin-top: 17px;
     overflow-wrap: anywhere;
-}
-
-.result-value-small {
-    font-size: 20px;
-}
-
-/* Result heading */
-.result-heading {
-    font-size: 25px;
-    font-weight: 800;
-    color: #f0fffc;
-    letter-spacing: -0.7px;
-}
-
-.result-description {
-    color: #9bb5b8;
-    font-size: 13px;
-    margin-top: 5px;
-}
-
-/* Info notice */
-.notice-card {
-    padding: 15px 18px;
-    border-radius: 13px;
-    background: rgba(20, 153, 133, 0.09);
-    border: 1px solid rgba(41, 218, 182, 0.20);
-    color: #b7d9d5;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-/* Model information */
-.model-info {
-    padding: 16px;
-    border-radius: 14px;
-    background: rgba(5, 22, 33, 0.55);
-    border: 1px solid rgba(91, 167, 177, 0.14);
-    margin-top: 17px;
 }
 
 .model-info-label {
@@ -298,30 +365,167 @@ div.stButton > button:disabled {
     line-height: 1.8;
 }
 
-/* Divider */
+/* ---------------- UPLOAD AREA ---------------- */
+
+[data-testid="stFileUploader"] {
+    background: rgba(6,21,32,0.72);
+    border: 1px dashed rgba(49,210,188,0.35);
+    border-radius: 15px;
+    padding: 13px;
+}
+
+[data-testid="stFileUploader"] section {
+    background: transparent;
+}
+
+[data-testid="stFileUploader"] small {
+    color: #91aeb1 !important;
+}
+
+[data-testid="stFileUploaderDropzone"] {
+    background: rgba(11,35,43,0.65);
+    border: 1px dashed rgba(49,210,188,0.28);
+}
+
+[data-testid="stImage"] img {
+    border-radius: 15px;
+}
+
+/* ---------------- RESULT CARDS ---------------- */
+
+.result-card {
+    height: 100%;
+    min-height: 132px;
+    padding: 20px;
+    border-radius: 17px;
+    background: linear-gradient(
+        145deg,
+        rgba(25,58,66,0.80),
+        rgba(13,32,47,0.83)
+    );
+    border: 1px solid rgba(95,190,186,0.20);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.result-label {
+    color: #91afb3;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    font-weight: 750;
+}
+
+.result-heading {
+    font-size: 25px;
+    font-weight: 800;
+    color: #f0fffc;
+    letter-spacing: -0.7px;
+}
+
+.result-description {
+    color: #9bb5b8;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.notice-card {
+    padding: 15px 18px;
+    border-radius: 13px;
+    background: rgba(20,153,133,0.09);
+    border: 1px solid rgba(41,218,182,0.20);
+    color: #b7d9d5;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ---------------- BUTTONS ---------------- */
+
+div.stButton > button {
+    background: linear-gradient(100deg,#10c99d,#24c7d6);
+    color: #061820;
+    border: none;
+    border-radius: 12px;
+    padding: 0.65rem 1rem;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    transition: all 0.25s ease;
+}
+
+div.stButton > button:hover {
+    background: linear-gradient(100deg,#32edbc,#50d9ed);
+    color: #04151c;
+    box-shadow: 0 0 22px rgba(35,224,195,0.25);
+    transform: translateY(-2px);
+}
+
+div.stButton > button:disabled {
+    background: #24383e;
+    color: #728b8f;
+    border: 1px solid #314b50;
+}
+
+/* ---------------- OTHER ELEMENTS ---------------- */
+
 hr {
-    border-color: rgba(125, 180, 185, 0.16) !important;
+    border-color: rgba(125,180,185,0.16) !important;
     margin-top: 25px;
     margin-bottom: 25px;
 }
 
-/* Plotly chart */
 .js-plotly-plot {
     border-radius: 16px;
 }
 
-/* Captions */
 [data-testid="stCaptionContainer"] {
     color: #819da3;
 }
 
-/* Sidebar */
 [data-testid="stSidebar"] {
     background: #091722;
 }
 
-/* Responsive */
+/* ---------------- ANIMATIONS ---------------- */
+
+@keyframes heroGlow {
+    from {
+        box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    }
+    to {
+        box-shadow:
+            0 12px 35px rgba(0,0,0,0.2),
+            0 0 28px rgba(0,220,190,0.13);
+    }
+}
+
+@keyframes statusPulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 10px #27e9ac; }
+    50% { opacity: 0.45; box-shadow: 0 0 3px #27e9ac; }
+}
+
+@keyframes holoSpin {
+    from { transform: rotateX(68deg) rotateZ(0deg); }
+    to { transform: rotateX(68deg) rotateZ(360deg); }
+}
+
+@keyframes holoSpinReverse {
+    from { transform: rotateX(68deg) rotateZ(360deg); }
+    to { transform: rotateX(68deg) rotateZ(0deg); }
+}
+
+@keyframes holoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes scanMove {
+    0%, 100% { top: 23%; opacity: 0.35; }
+    50% { top: 75%; opacity: 1; }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
 @media (max-width: 700px) {
+
     .block-container {
         padding-top: 1rem;
     }
@@ -333,6 +537,17 @@ hr {
     .hero-card:after {
         font-size: 90px;
         right: 15px;
+    }
+
+    .hero-layout {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hologram-stage {
+        width: 100%;
+        min-width: 0;
+        height: 220px;
     }
 
     .glass-panel {
@@ -356,19 +571,56 @@ hr {
 
 st.markdown("""
 <div class="hero-card">
-    <div class="page-eyebrow">FRESHGUARD AI / VISION INTELLIGENCE ENGINE 01</div>
-    <div class="engine-status">
-        <span class="status-dot"></span>
-        AGRIFRESHNET ENGINE
-    </div>
-    <div class="hero-title">
-        See the freshness.<br>
-        <span>Understand the quality.</span>
-    </div>
-    <div class="hero-description">
-        Analyse food images using a 24-class convolutional neural network.
-        Identify the food category and estimate its freshness stage
-        through visual intelligence.
+    <div class="hero-layout">
+
+        <div class="hero-copy">
+
+            <div class="page-eyebrow">
+                FRESHGUARD AI / VISION INTELLIGENCE ENGINE 01
+            </div>
+
+            <div class="engine-status">
+                <span class="status-dot"></span>
+                AGRIFRESHNET ENGINE
+            </div>
+
+            <div class="hero-title">
+                See the freshness.<br>
+                <span>Understand the quality.</span>
+            </div>
+
+            <div class="hero-description">
+                Analyse food images using a 24-class convolutional
+                neural network. Identify food categories and estimate
+                freshness through visual intelligence.
+            </div>
+
+        </div>
+
+        <div class="hologram-stage">
+
+            <div class="holo-coordinate">
+                VISUAL SCAN / 224 PX
+            </div>
+
+            <div class="holo-grid"></div>
+
+            <div class="holo-ring one"></div>
+            <div class="holo-ring two"></div>
+            <div class="holo-ring three"></div>
+
+            <div class="holo-core">
+                <div class="holo-food">🍎</div>
+            </div>
+
+            <div class="holo-scanline"></div>
+
+            <div class="holo-label">
+                ◈ FOOD SCAN ACTIVE
+            </div>
+
+        </div>
+
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -632,7 +884,9 @@ if prediction is not None:
     st.markdown(
         f"""
         <div class="notice-card">
-            <b style="color:{status_color};">{status_symbol} &nbsp; CLASSIFICATION RESULT</b><br>
+            <b style="color:{status_color};">
+                {status_symbol} &nbsp; CLASSIFICATION RESULT
+            </b><br>
             {status_message}
         </div>
         """,
@@ -687,7 +941,7 @@ if prediction is not None:
                 "steps": [
                     {
                         "range": [0, 100],
-                        "color": "rgba(45, 76, 84, 0.38)"
+                        "color": "rgba(45,76,84,0.38)"
                     }
                 ]
             }
@@ -714,12 +968,13 @@ if prediction is not None:
             Summary of the model output
         </div>
         <div class="glass-panel">
+            <div class="model-info-label">IDENTIFIED FOOD</div>
         """, unsafe_allow_html=True)
 
         st.markdown(
             f"""
-            <div class="model-info-label">IDENTIFIED FOOD</div>
-            <div class="model-info-value" style="font-size:19px;font-weight:800;">
+            <div class="model-info-value"
+                 style="font-size:19px;font-weight:800;">
                 {prediction["food_type"]}
             </div>
             <br>
@@ -729,11 +984,12 @@ if prediction is not None:
             </div>
             <br>
             <div class="model-info-label">PREDICTED CLASS CONFIDENCE</div>
-            <div class="model-info-value" style="font-size:19px;font-weight:800;">
+            <div class="model-info-value"
+                 style="font-size:19px;font-weight:800;">
                 {confidence:.2f}%
             </div>
-            </div>
-            """,
+        </div>
+        """,
             unsafe_allow_html=True
         )
 
@@ -764,4 +1020,5 @@ st.markdown("""
     </div>
 </div>
 """, unsafe_allow_html=True)
+
 
