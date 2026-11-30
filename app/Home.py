@@ -468,10 +468,11 @@ div[data-testid="stVerticalBlock"] {
 
 .fruit-float {
     position: absolute;
-    opacity: 0.09;
-    font-size: 27px;
+    opacity: 0.20;
+    font-size: 43px;
     animation: fruitFloat 18s ease-in-out infinite;
-    filter: saturate(0.65);
+    filter: saturate(0.85) drop-shadow(0 0 12px rgba(0,245,200,.18));
+    user-select: none;
 }
 
 .fruit-float:nth-child(1) {
@@ -484,14 +485,14 @@ div[data-testid="stVerticalBlock"] {
     top: 30%;
     right: 9%;
     animation-delay: -4s;
-    font-size: 32px;
+    font-size: 48px;
 }
 
 .fruit-float:nth-child(3) {
     top: 65%;
     left: 13%;
     animation-delay: -8s;
-    font-size: 24px;
+    font-size: 38px;
 }
 
 .fruit-float:nth-child(4) {
@@ -504,14 +505,14 @@ div[data-testid="stVerticalBlock"] {
     top: 48%;
     right: 25%;
     animation-delay: -6s;
-    font-size: 22px;
+    font-size: 36px;
 }
 
 .fruit-float:nth-child(6) {
     top: 12%;
     right: 38%;
     animation-delay: -10s;
-    font-size: 25px;
+    font-size: 40px;
 }
 
 @keyframes fruitFloat {
