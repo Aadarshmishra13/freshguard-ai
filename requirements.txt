@@ -25,3 +25,5 @@ ipykernel
 
 streamlit
 plotly
+
+reportlab
