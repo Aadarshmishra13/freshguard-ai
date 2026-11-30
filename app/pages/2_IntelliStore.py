@@ -793,7 +793,7 @@ if "intellistore_result" in st.session_state:
 
 st.divider()
 
-st.markdown("""
+st.html("""
 <div style="text-align:center; padding:10px 0 5px;">
 
     <div class="section-eyebrow">
@@ -805,7 +805,7 @@ st.markdown("""
     </p>
 
 </div>
-""", unsafe_allow_html=True)
+""")
 
 
 
