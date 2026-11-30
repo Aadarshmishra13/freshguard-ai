@@ -326,50 +326,64 @@ p {
     margin-top: 3px;
 }
 
-/* PERFORMANCE */
 
 .performance-panel {
-    background: #0b1722;
-    border: 1px solid rgba(255,255,255,.08);
+    background: linear-gradient(145deg, #101c29, #0a131e);
+    border: 1px solid rgba(56,223,255,.15);
     border-radius: 17px;
     padding: 21px;
 }
 
 .performance-title {
-    color: #eafaff;
+    color: #f0fbff;
     font-family: 'Space Grotesk', sans-serif;
     font-size: 16px;
     font-weight: 700;
 }
 
 .performance-sub {
-    color: #8096a6;
+    color: #a4b7c5;
     font-size: 11px;
     margin-top: 5px;
 }
+
 
 /* NAVIGATION BUTTONS */
 
 div.stButton > button,
 div[data-testid="stPageLink"] a {
-    background: linear-gradient(100deg, #00d9aa, #00c9d8);
-    color: #04130f !important;
-    border: none;
+    background: #102331 !important;
+    color: #eaffff !important;
+    border: 1px solid #24515b !important;
     border-radius: 10px;
-    font-weight: 800;
-    transition: all .2s ease;
+    font-weight: 700;
+    transition: all .25s ease;
 }
 
 div.stButton > button:hover,
 div[data-testid="stPageLink"] a:hover {
-    box-shadow: 0 0 22px rgba(0,245,200,.25);
+    background: #153b43 !important;
+    border-color: #00d9bd !important;
+    box-shadow: 0 0 18px rgba(0,245,200,.13);
     transform: translateY(-2px);
-    color: #04130f !important;
+    color: #ffffff !important;
 }
 
-div[data-testid="stPageLink"] a {
-    padding: 10px 15px;
+div[data-testid="stPageLink"] a p {
+    color: #eaffff !important;
 }
+
+/* PROGRESS BAR */
+
+div[data-testid="stProgress"] > div {
+    background: #172633 !important;
+    border-radius: 20px;
+}
+
+div[data-testid="stProgress"] div[role="progressbar"] > div {
+    background: linear-gradient(90deg, #00b99a, #38dfff) !important;
+}
+
 
 /* DIVIDER AND FOOTER */
 
