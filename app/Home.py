@@ -468,10 +468,10 @@ div[data-testid="stVerticalBlock"] {
 
 .fruit-float {
     position: absolute;
-    opacity: 0.20;
+    opacity: 0.28;
     font-size: 43px;
     animation: fruitFloat 18s ease-in-out infinite;
-    filter: saturate(0.85) drop-shadow(0 0 12px rgba(0,245,200,.18));
+    filter: saturate(1.25) drop-shadow(0 0 10px rgba(0,245,200,.22));
     user-select: none;
 }
 
