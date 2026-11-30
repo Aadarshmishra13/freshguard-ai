@@ -55,7 +55,7 @@ div[data-testid="stMetric"] {
     background: linear-gradient(145deg, rgba(19, 43, 69, .85), rgba(12, 28, 48, .75));
     border: 1px solid rgba(80, 180, 255, .22);
     border-radius: 15px;
-    padding: 18px;
+    padding: 16px;
     transition: .3s ease;
 }
 
@@ -121,25 +121,10 @@ div[data-baseweb="input"] input {
     box-shadow: 0 12px 35px rgba(0, 130, 220, .08);
 }
 
-.glass-panel {
-    background: linear-gradient(145deg, rgba(20, 48, 76, .78), rgba(10, 25, 43, .82));
-    border: 1px solid rgba(76, 175, 230, .25);
-    border-radius: 19px;
-    padding: 23px;
-    margin-bottom: 16px;
-    transition: all .3s ease;
-}
-
-.glass-panel:hover {
-    transform: translateY(-4px);
-    border-color: rgba(70, 210, 255, .55);
-    box-shadow: 0 12px 35px rgba(0, 150, 230, .13);
-}
-
 .section-eyebrow {
     color: #55cce8;
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -147,7 +132,7 @@ div[data-baseweb="input"] input {
 
 .hero-title {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(30px, 4vw, 49px);
+    font-size: clamp(30px, 4vw, 47px);
     font-weight: 700;
     line-height: 1.12;
     letter-spacing: -1.8px;
@@ -163,9 +148,9 @@ div[data-baseweb="input"] input {
 
 .hero-description {
     color: #a9bfd3;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.8;
-    max-width: 570px;
+    max-width: 480px;
 }
 
 .engine-status {
@@ -193,7 +178,10 @@ div[data-baseweb="input"] input {
 }
 
 @keyframes statusPulse {
-    50% { opacity: .35; box-shadow: 0 0 2px #54f2cb; }
+    50% {
+        opacity: .35;
+        box-shadow: 0 0 2px #54f2cb;
+    }
 }
 
 /* ---------------- STORAGE CHAMBER HOLOGRAM ---------------- */
@@ -203,8 +191,8 @@ div[data-baseweb="input"] input {
     grid-template-columns: 1.05fr .95fr;
     align-items: center;
     gap: 15px;
-    min-height: 365px;
-    padding: 28px 32px;
+    min-height: 345px;
+    padding: 26px 32px;
     position: relative;
     overflow: hidden;
     border: 1px solid rgba(79, 171, 235, .28);
@@ -220,7 +208,12 @@ div[data-baseweb="input"] input {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(110deg, transparent 30%, rgba(95, 211, 255, .035) 50%, transparent 70%);
+    background: linear-gradient(
+        110deg,
+        transparent 30%,
+        rgba(95, 211, 255, .035) 50%,
+        transparent 70%
+    );
 }
 
 .hero-copy {
@@ -257,7 +250,11 @@ div[data-baseweb="input"] input {
     z-index: 2;
     border: 1px solid rgba(101, 222, 255, .65);
     border-radius: 13px;
-    background: linear-gradient(110deg, rgba(40, 145, 204, .12), rgba(31, 91, 153, .06));
+    background: linear-gradient(
+        110deg,
+        rgba(40, 145, 204, .12),
+        rgba(31, 91, 153, .06)
+    );
     box-shadow:
         inset 0 0 28px rgba(57, 189, 255, .13),
         0 0 30px rgba(33, 171, 255, .14),
@@ -388,47 +385,72 @@ div[data-baseweb="input"] input {
 }
 
 @keyframes chamberFloat {
-    0%, 100% { transform: translateY(0) rotateY(-7deg); }
-    50% { transform: translateY(-8px) rotateY(-7deg); }
+    0%, 100% {
+        transform: translateY(0) rotateY(-7deg);
+    }
+    50% {
+        transform: translateY(-8px) rotateY(-7deg);
+    }
 }
 
 @keyframes chamberScan {
-    0%, 100% { top: 20%; opacity: .2; }
-    50% { top: 80%; opacity: .9; }
+    0%, 100% {
+        top: 20%;
+        opacity: .2;
+    }
+    50% {
+        top: 80%;
+        opacity: .9;
+    }
 }
 
 @keyframes orbitSpin {
-    to { transform: rotateX(68deg) rotateZ(342deg); }
+    to {
+        transform: rotateX(68deg) rotateZ(342deg);
+    }
 }
 
 @keyframes tagFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
 }
 
-/* ---------------- RESULT / INFO PANELS ---------------- */
+/* ---------------- RESULT PANEL ---------------- */
 
 .result-card {
-    background: linear-gradient(120deg, rgba(15, 62, 79, .8), rgba(13, 38, 66, .8));
+    background: linear-gradient(
+        120deg,
+        rgba(15, 62, 79, .8),
+        rgba(13, 38, 66, .8)
+    );
     border: 1px solid rgba(68, 210, 221, .35);
     border-radius: 18px;
-    padding: 24px;
+    padding: 25px;
     margin: 15px 0;
     box-shadow: 0 0 30px rgba(25, 180, 210, .07);
 }
 
 .result-card h2 {
-    margin: 0;
-    font-size: 29px;
+    margin: 8px 0;
+    font-size: 30px;
 }
 
 .result-card p {
     margin-bottom: 0;
+    color: #b6cede;
 }
 
 .result-card.spoiled {
     border-color: rgba(255, 157, 95, .55);
-    background: linear-gradient(120deg, rgba(94, 46, 37, .45), rgba(37, 32, 48, .85));
+    background: linear-gradient(
+        120deg,
+        rgba(94, 46, 37, .45),
+        rgba(37, 32, 48, .85)
+    );
 }
 
 .result-card.safe {
@@ -446,6 +468,7 @@ div[data-baseweb="input"] input {
         grid-template-columns: 1fr;
         padding: 25px 20px;
     }
+
     .storage-stage {
         height: 320px;
     }
@@ -462,23 +485,22 @@ st.html("""
     <div class="hero-copy">
 
         <div class="section-eyebrow">
-            FRESHGUARD AI / ENVIRONMENTAL INTELLIGENCE ENGINE 02
+            FRESHGUARD AI / ENVIRONMENTAL ENGINE 02
         </div>
 
         <div class="engine-status">
             <span class="status-dot"></span>
-            INTELLISTORE MONITORING SYSTEM
+            INTELLISTORE SYSTEM
         </div>
 
         <div class="hero-title">
-            Monitor the environment.<br>
-            <span>Anticipate spoilage.</span>
+            Monitor storage.<br>
+            <span>Predict spoilage.</span>
         </div>
 
         <div class="hero-description">
-            Evaluate food storage conditions through environmental
-            intelligence. Analyse temperature, humidity, CO₂ concentration
-            and storage duration to estimate spoilage risk.
+            Environmental intelligence for smarter food storage
+            and spoilage risk assessment.
         </div>
 
     </div>
@@ -491,9 +513,19 @@ st.html("""
         <div class="sensor-orbit two"></div>
         <div class="sensor-orbit three"></div>
 
-        <div class="sensor-tag temp">TEMP / SENSOR 01</div>
-        <div class="sensor-tag humidity">HUMIDITY / 02</div>
-        <div class="sensor-tag co2">CO₂ / SENSOR 03</div>
+        <!-- Floating sensor elements: part of the hologram -->
+
+        <div class="sensor-tag temp">
+            TEMP / SENSOR 01
+        </div>
+
+        <div class="sensor-tag humidity">
+            HUMIDITY / 02
+        </div>
+
+        <div class="sensor-tag co2">
+            CO₂ / SENSOR 03
+        </div>
 
         <div class="chamber">
 
@@ -501,13 +533,17 @@ st.html("""
 
             <div class="shelf">
                 <div class="shelf-food">
-                    <span>🍎</span><span>🍇</span><span>🍋</span>
+                    <span>🍎</span>
+                    <span>🍇</span>
+                    <span>🍋</span>
                 </div>
             </div>
 
             <div class="shelf">
                 <div class="shelf-food">
-                    <span>🥭</span><span>🍌</span><span>🍅</span>
+                    <span>🥭</span>
+                    <span>🍌</span>
+                    <span>🍅</span>
                 </div>
             </div>
 
@@ -525,40 +561,37 @@ st.html("""
 """)
 
 
-# ---------------- MODEL SNAPSHOT ----------------
+# ---------------- COMPACT MODEL METRICS ----------------
 
 st.markdown("")
 
 m1, m2, m3, m4 = st.columns(4)
 
 with m1:
-    st.metric("PREDICTION ENGINE", "SVM")
+    st.metric("ALGORITHM", "SVM")
 
 with m2:
-    st.metric("TRAINING RECORDS", "250")
+    st.metric("RECORDS", "250")
 
 with m3:
-    st.metric("FOOD CATEGORIES", "10")
+    st.metric("CATEGORIES", "10")
 
 with m4:
-    st.metric("HELD-OUT ACCURACY", "85.42%")
+    st.metric("TEST ACCURACY", "85.42%")
 
+
+# ---------------- STORAGE INPUT WORKSPACE ----------------
 
 st.markdown("")
+
 st.markdown("""
-<div class="section-eyebrow">01 / ENVIRONMENTAL INPUTS</div>
-<h2 style="margin-top:8px;">Storage Monitoring Console</h2>
-<p>Configure the storage environment to initiate a spoilage risk assessment.</p>
+<div class="section-eyebrow">01 / ANALYSIS WORKSPACE</div>
+<h2 style="margin-top:8px;">Storage Monitoring</h2>
 """, unsafe_allow_html=True)
 
-
-# ---------------- INPUT AND MODEL PANELS ----------------
-
-left, right = st.columns([1.45, 1], gap="large")
+left, right = st.columns([1.5, 1], gap="large")
 
 with left:
-
-    st.markdown("### ◈ Configure storage conditions")
 
     fruit_types = [
         "Apple", "Banana", "Grapes", "Jackfruit", "Lemon",
@@ -567,11 +600,15 @@ with left:
 
     with st.form("intellistore_form"):
 
-        fruit = st.selectbox("Food category", fruit_types)
+        fruit = st.selectbox(
+            "Food category",
+            fruit_types
+        )
 
         col1, col2 = st.columns(2)
 
         with col1:
+
             temperature = st.number_input(
                 "Temperature (°C)",
                 min_value=17.0,
@@ -589,6 +626,7 @@ with left:
             )
 
         with col2:
+
             co2 = st.number_input(
                 "CO₂ concentration (ppm)",
                 min_value=395.0,
@@ -613,6 +651,7 @@ with left:
     if submitted:
 
         try:
+
             result = predict_spoilage(
                 fruit=fruit,
                 temperature=temperature,
@@ -639,31 +678,40 @@ with right:
 
     st.markdown("""
     <div class="glass-panel">
-        <div class="section-eyebrow">ENGINE SPECIFICATIONS</div>
-        <h3 style="margin-top:12px;">IntelliStore / SVM</h3>
-        <p>Environmental food spoilage prediction system</p>
-        <hr style="border-color:rgba(100,180,220,.2);">
-        <p><b>Algorithm</b><br>Linear Support Vector Machine</p>
-        <p><b>Training dataset</b><br>250 laboratory observations</p>
-        <p><b>Food categories</b><br>10 fruits and vegetables</p>
-        <p><b>Input variables</b><br>5 environmental and food-specific features</p>
-        <p><b>Held-out test accuracy</b><br>85.42%</p>
-    </div>
-    """, unsafe_allow_html=True)
 
-    st.markdown("""
-    <div class="glass-panel">
-        <div class="section-eyebrow">PROCESSING PIPELINE</div>
-        <p>01 &nbsp; Food category encoding</p>
-        <p>02 &nbsp; Environmental feature processing</p>
-        <p>03 &nbsp; SVM classification</p>
-        <p>04 &nbsp; Spoilage probability estimation</p>
+        <div class="section-eyebrow">MODEL INFORMATION</div>
+
+        <h3 style="margin-top:12px;">
+            IntelliStore / SVM
+        </h3>
+
+        <p style="font-size:13px;">
+            Environmental food spoilage prediction
+        </p>
+
+        <hr style="border-color:rgba(100,180,220,.2);">
+
+        <p>
+            <b>Model type</b><br>
+            Linear Support Vector Machine
+        </p>
+
+        <p>
+            <b>Input features</b><br>
+            Food category and four storage variables
+        </p>
+
+        <p>
+            <b>Evaluation</b><br>
+            85.42% held-out test accuracy
+        </p>
+
     </div>
     """, unsafe_allow_html=True)
 
     st.caption(
-        "Research prototype trained on a small laboratory-based dataset. "
-        "Further validation on larger real-world datasets is necessary."
+        "Research prototype based on 250 laboratory observations. "
+        "Further real-world validation is required."
     )
 
 
@@ -677,19 +725,30 @@ if "intellistore_result" in st.session_state:
     st.divider()
 
     st.markdown("""
-    <div class="section-eyebrow">02 / DIAGNOSTIC OUTPUT</div>
-    <h2 style="margin-top:8px;">Storage Assessment Report</h2>
+    <div class="section-eyebrow">02 / PREDICTION OUTPUT</div>
+    <h2 style="margin-top:8px;">Storage Assessment</h2>
     """, unsafe_allow_html=True)
 
     prediction = result["prediction"]
 
-    result_class = "safe" if prediction == "Not Spoiled" else "spoiled"
+    result_class = (
+        "safe" if prediction == "Not Spoiled"
+        else "spoiled"
+    )
 
     st.html(f"""
     <div class="result-card {result_class}">
-        <div class="section-eyebrow">INTELLISTORE PREDICTION</div>
+
+        <div class="section-eyebrow">
+            INTELLISTORE PREDICTION
+        </div>
+
         <h2>{prediction}</h2>
-        <p>Predicted storage outcome for the submitted environmental conditions.</p>
+
+        <p>
+            Estimated outcome for the submitted storage conditions.
+        </p>
+
     </div>
     """)
 
@@ -703,23 +762,23 @@ if "intellistore_result" in st.session_state:
 
     with metric2:
         st.metric(
-            "Estimated spoilage probability",
+            "Spoilage probability",
             f"{result['spoiled_probability']:.2f}%"
         )
 
-    st.markdown("### Environmental input summary")
+    with st.expander("View submitted storage conditions"):
 
-    st.dataframe(
-        pd.DataFrame(
-            list(inputs.items()),
-            columns=["Parameter", "Input value"]
-        ),
-        hide_index=True,
-        use_container_width=True
-    )
+        st.dataframe(
+            pd.DataFrame(
+                list(inputs.items()),
+                columns=["Parameter", "Input value"]
+            ),
+            hide_index=True,
+            use_container_width=True
+        )
 
     st.info(
-        "These are model estimates, not food-safety measurements or guarantees. "
+        "Model estimates are not food-safety measurements or guarantees. "
         "Do not use this prediction alone to determine whether food is safe to consume."
     )
 
@@ -735,12 +794,18 @@ if "intellistore_result" in st.session_state:
 st.divider()
 
 st.markdown("""
-<div style="text-align:center; padding:15px 0 5px;">
-    <div class="section-eyebrow">FRESHGUARD AI</div>
-    <p style="font-size:12px; color:#7896ae;">
-        INTELLISTORE — ENVIRONMENTAL FOOD SPOILAGE PREDICTION
+<div style="text-align:center; padding:10px 0 5px;">
+
+    <div class="section-eyebrow">
+        FRESHGUARD AI
+    </div>
+
+    <p style="font-size:11px; color:#7896ae;">
+        INTELLISTORE / ENVIRONMENTAL FOOD SPOILAGE PREDICTION
     </p>
+
 </div>
 """, unsafe_allow_html=True)
+
 
 
