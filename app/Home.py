@@ -249,15 +249,33 @@ p {
     min-height: 285px;
     padding: 27px;
     border-radius: 20px;
-    background: linear-gradient(145deg, #101f2b, #0a141e);
-    border: 1px solid rgba(255,255,255,.09);
-    transition: all .25s ease;
+
+    background: linear-gradient(
+        135deg,
+        rgba(20, 43, 57, 0.78),
+        rgba(9, 22, 34, 0.72)
+    );
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(91, 226, 221, 0.20);
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+    transition: all .3s ease;
 }
 
 .engine-card:hover {
     transform: translateY(-5px);
-    border-color: rgba(0,245,200,.55);
-    box-shadow: 0 15px 40px rgba(0,245,200,.08);
+
+    border-color: rgba(0, 245, 200, 0.55);
+
+    box-shadow:
+        0 15px 45px rgba(0, 245, 200, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
 .engine-card.vision {
