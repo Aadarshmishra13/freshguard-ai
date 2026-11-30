@@ -1,0 +1,44 @@
+
+AGRIFRESHNET — V5 FINAL DATASET AUDIT
+=====================================
+
+Generated: 2026-11-16 20:28:51
+
+DATASET SUMMARY
+---------------
+Total images: 14033
+Unique SHA256 hashes: 14033
+Number of classes: 24
+Unique leakage groups: 5127
+
+FINAL SPLIT
+-----------
+final_split_v5
+train         8971
+test          2765
+validation    2297
+
+INTEGRITY CHECKS
+----------------
+Unassigned images: 0
+Duplicate image paths: 0
+Exact SHA256 duplicates crossing splits: 0
+Leakage groups crossing splits: 0
+Missing class labels: 0
+Missing leakage groups: 0
+
+PERCEPTUAL AUDIT
+----------------
+Unique relationships remaining: 57
+Same-class relationships: 54
+Cross-class relationships: 3
+
+The remaining perceptual relationships are documented as
+unresolved near-duplicate candidates. They have not all been
+individually verified through visual inspection.
+
+DECISION
+--------
+V5 is the selected group-aware, stratified dataset split.
+No exact duplicate hashes or leakage groups cross the splits.
+Original images and class labels were not modified.
