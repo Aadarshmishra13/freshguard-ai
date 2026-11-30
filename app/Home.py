@@ -406,6 +406,31 @@ hr {
     .hero { padding: 30px 23px; }
     .hero h1 { font-size: 39px; }
 }
+/* COMPACT DASHBOARD LAYOUT */
+
+.block-container {
+    max-width: 1180px !important;
+    padding-top: 1.5rem !important;
+    padding-bottom: 2rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+}
+
+h1 { font-size: 2.2rem !important; }
+h2 { font-size: 1.55rem !important; }
+h3 { font-size: 1.15rem !important; }
+
+div[data-testid="stMetric"] {
+    padding: 10px !important;
+}
+
+div[data-testid="stMetricValue"] {
+    font-size: 1.7rem !important;
+}
+
+div[data-testid="stVerticalBlock"] {
+    gap: 0.8rem;
+}
 </style>
 """, unsafe_allow_html=True)
 
